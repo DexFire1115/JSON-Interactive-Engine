@@ -1,0 +1,66 @@
+{
+    "Name": "Sawblade Trigger",
+    "Color": "#fff0ee",
+    "Conditions": {
+        "Applied-Tethmott_SawbladeTrigger": [
+            {
+                "addLog": [
+                    {
+                        "concat": [
+                            "[b][color=fff0ee]Sawblade Trigger![/color]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Tethmott/P_Weakness",
+                    1,
+                    "@Self"
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "gte": [
+                            {
+                                "getStatus": [
+                                    "Tethmott/P_Weakness",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            2
+                        ]
+                    },
+                    [
+                        {
+                            "dealDamage": [
+                                4,
+                                "@Self",
+                                "Slash"
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Bind",
+                                1,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "removeStatus": [
+                    "Tethmott/SawbladeTrigger",
+                    "@Self"
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Max Stack: 10.",
+        "Target gains 1 [b][color=50aacc]% Weakness[/color][/b]. If target has 2+ [b][color=50aacc]% Weakness[/color][/b], target takes 4 Slash [b][color=ff6464]Damage[/color][/b] and gains 1 [b][color=ffaa64]Bind[/color][/b]."
+    ]
+}

@@ -15,6 +15,12 @@ func toJSONStr() -> String:
 func isEmpty() -> bool:
 	return dataset == null || dataset.is_empty()
 
+func keys() -> Array:
+	return baseDictCall("keys")
+	
+func baseDictCall(method: String, ...args) -> Variant:
+	return Callable.create(dataset, method).callv(args)
+
 func has(path: String, strict := false) -> bool:
 	var state = fetchData(dataset, path)[1]
 	return (state == -1 && !strict) || state == 0

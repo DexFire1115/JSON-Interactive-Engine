@@ -1,0 +1,131 @@
+{
+    "Name": "Fervor (Unlock)",
+    "Cost": 1,
+    "OnUse": [
+        {
+            "ifelse": [
+                {
+                    "notEquals": [
+                        {
+                            "getUnitDataElem": [
+                                "@Self",
+                                "Statuses/DexHH_Unlock/LastGain",
+                                0
+                            ]
+                        },
+                        {
+                            "get": [
+                                "scene"
+                            ]
+                        }
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            "DexHH/Unlock",
+                            1,
+                            "@Self"
+                        ]
+                    },
+                    {
+                        "setUnitDataElem": [
+                            "@Self",
+                            "Statuses/DexHH_Unlock/LastGain",
+                            {
+                                "get": [
+                                    "scene"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "Proactive": [
+        {
+            "setVar": [
+                "ProBoost",
+                {
+                    "equals": [
+                        {
+                            "getStatus": [
+                                "DexHH/Unlock",
+                                0,
+                                "@Self"
+                            ]
+                        },
+                        4
+                    ]
+                },
+                "@Action"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 2 [b][color=aacccc]Poise[/color][/b]."
+    ],
+    "Check": [
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "ProBoost",
+                        false,
+                        "@Action"
+                    ]
+                },
+                [
+                    {
+                        "changePower": [
+                            1
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "Text": [
+            ]
+        },
+        {
+            "Type": "PierceOffense",
+            "Dice": 4,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Fragile",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 1 [b][color=8050cc]Fragile[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 6,
+            "Base": 0,
+            "ClashWin": [
+                {
+                    "changeLight": [
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Regain 1 [b][color=ffeecc]Light[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

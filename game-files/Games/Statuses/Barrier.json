@@ -8,10 +8,8 @@
                     {
                         "lte": [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    0
+                                "getDamage": [
+                                    
                                 ]
                             },
                             0
@@ -28,10 +26,8 @@
                     {
                         "min": [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    0
+                                "getDamage": [
+
                                 ]
                             },
                             {
@@ -91,19 +87,12 @@
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    0,
+                "setDamageModif": [
+                    "+Modif",
+                    "Barrier",
                     {
                         "sub": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    0
-                                ]
-                            },
+                            0,
                             {
                                 "getVar": [
                                     "reduc",

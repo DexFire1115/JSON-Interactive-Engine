@@ -194,19 +194,17 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    0
+                                "setDamageModif": [
+                                    "+nullifyModif",
+                                    "ClashWinNullify",
+                                    true
                                 ]
                             },
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    1,
-                                    0
+                                "setStaggerModif": [
+                                    "+nullifyModif",
+                                    "ClashWinNullify",
+                                    true
                                 ]
                             }
                         ]

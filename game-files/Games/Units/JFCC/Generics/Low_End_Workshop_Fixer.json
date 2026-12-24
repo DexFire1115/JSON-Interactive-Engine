@@ -1,0 +1,50 @@
+{
+    "Name": "Low-End Workshop Fixer",
+    "Color": "#802050",
+    "Type": "Human",
+    "Class": "Grade 8",
+    "Attributes": {
+        "CurrentHealth": 35,
+        "MaxHealth": 35,
+        "CurrentStagger": 20,
+        "MaxStagger": 20,
+        "CurrentLight": 4,
+        "MaxLight": 4,
+        "LightRegen": 1,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": 1,
+        "PierceDamage": 0,
+        "BluntDamage": 0,
+        "SlashStagger": 0,
+        "PierceStagger": -2,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Low_End_Workshop_Fixer/Custom_Weaponry",
+        "JFCC/Generics/Low_End_Workshop_Fixer/Upgrades",
+        "JFCC/Generics/Low_End_Workshop_Fixer/Recharge",
+        "JFCC/Generics/Low_End_Workshop_Fixer/Sturdy_Blow"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Reverb_Vibrations",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

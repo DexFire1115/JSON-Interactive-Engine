@@ -1,0 +1,261 @@
+{
+    "Name": "MAIN COURSE PLEASE!",
+    "Cost": 0,
+    "AttackWeight": 3,
+    "OnUse": [
+        {
+            "setVar": [
+                "tempAppetite",
+                {
+                    "getStatus": [
+                        "Butcher/Appetite",
+                        0,
+                        "@Self"
+                    ]
+                }
+            ]
+        },
+        {
+            "setStatus": [
+                "Butcher/Appetite",
+                0,
+                "@Self"
+            ]
+        },
+        {
+            "dealStagger": [
+                {
+                    "mult": [
+                        {
+                            "getVar": [
+                                "tempAppetite"
+                            ]
+                        },
+                        -2
+                    ]
+                },
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ff6480]ATK WEIGHT: 3[/color][/b]",
+        "[b][color=ffffff][lb]On Use][/color][/b] Spend all [b][color=ff3250]Appetite[/color][/b] and heal twice that much [b][color=ffff64]Stagger[/color][/b]."
+    ],
+    "Dice": [
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 2,
+            "ClashLose": [
+                {
+                    "ifelse": [
+                        {
+                            "hasStatus": [
+                                "Feeble"
+                            ]
+                        },
+                        [
+                            {
+                                "statusInflict": [
+                                    "Feeble",
+                                    {
+                                        "getStatus": [
+                                            "Feeble",
+                                            0
+                                        ]
+                                    },
+                                    "@Self"
+                                ]
+                            },
+                            {
+                                "setStatus": [
+                                    "Feeble",
+                                    0
+                                ]
+                            }
+                        ],
+                        [
+                            {
+                                "statusInflict": [
+                                    "Strength",
+                                    2,
+                                    "@Self"
+                                ]
+                            },
+                            {
+                                "statusInflict": [
+                                    "Bleed",
+                                    1
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Gain 2 [b][color=cc5050]Strength[/color][/b] Inflict 1 [b][color=cc5064]Bleed[/color][/b].",
+                "If target has [b][color=cc5050]Feeble[/color][/b], siphon it instead of the above."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Fragile",
+                        {
+                            "max": [
+                                {
+                                    "sub": [
+                                        2,
+                                        {
+                                            "getStatus": [
+                                                "Feeble",
+                                                0
+                                            ]
+                                        }
+                                    ]
+                                },
+                                0
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "statusInflict": [
+                        "Bleed",
+                        {
+                            "max": [
+                                {
+                                    "sub": [
+                                        1,
+                                        {
+                                            "getStatus": [
+                                                "Feeble",
+                                                0
+                                            ]
+                                        }
+                                    ]
+                                },
+                                0
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 2 [b][color=8050cc]Fragile[/color][/b] Inflict 1 [b][color=cc5064]Bleed[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "Hit": [
+                {
+                    "setVar": [
+                        "tempMealPrep",
+                        {
+                            "getStatus": [
+                                "Butcher/MealPrep",
+                                0
+                            ]
+                        },
+                        "@Action"
+                    ]
+                },
+                {
+                    "setStatus": [
+                        "Butcher/MealPrep",
+                        0
+                    ]
+                },
+            ],
+            "DamageResponse": [
+                {
+                    "dealStagger": [
+                        {
+                            "mult": [
+                                {
+                                    "getVar": [
+                                        "tempMealPrep"
+                                    ]
+                                },
+                                {
+                                    "ifelse": [
+                                        {
+                                            "lte": [
+                                                {
+                                                    "getDamage": [
+                                                    ]
+                                                },
+                                                0
+                                            ]
+                                        },
+                                        [
+                                            -1
+                                        ],
+                                        [
+                                            1
+                                        ]
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+                
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Remove all [b][color=ff5032]Meal Prep[/color][/b] from target, deal that much [b][color=ffff64]Stagger[/color][/b]. If [b][color=ff6464]Damage[/color][/b] was not dealt, heal [b][color=ffff64]Stagger[/color][/b] instead."
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "changeLight": [
+                {
+                    "sub": [
+                        0,
+                        {
+                            "getAttribute": [
+                                "@Self",
+                                "MaxLight",
+                                0
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "statusInflict": [
+                "Butcher/MealPrep",
+                {
+                    "sub": [
+                        0,
+                        {
+                            "forEvery": [
+                                {
+                                    "getStatus": [
+                                        "Feeble",
+                                        0,
+                                        "@Self"
+                                    ]
+                                },
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "@Self"
+            ]
+        }
+    ],
+    "PostText": [
+        "[b][color=ffffff][lb]After Use][/color][/b] Spend all [b][color=ffeecc]Light[/color][/b]. Remove 2 [b][color=ff5032]Meal Prep[/color][/b] for every [b][color=cc5050]Feeble[/color][/b] on self."
+    ]
+}

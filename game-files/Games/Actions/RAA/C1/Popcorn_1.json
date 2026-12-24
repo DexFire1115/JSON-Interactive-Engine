@@ -75,22 +75,10 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            3
-                                        ]
-                                    }
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "ClashWinReduce",
+                                    -3
                                 ]
                             }
                         ]
@@ -162,22 +150,10 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            3
-                                        ]
-                                    }
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "ClashWinReduce",
+                                    -3
                                 ]
                             }
                         ]
@@ -249,22 +225,10 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            3
-                                        ]
-                                    }
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "ClashWinReduce",
+                                    -3
                                 ]
                             }
                         ]

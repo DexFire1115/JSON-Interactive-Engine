@@ -1,0 +1,96 @@
+{
+    "Name": "% Weakness",
+    "Color": "#50aacc",
+    "MaxStack": 10,
+    "Conditions": {
+        "Applied-Tethmott_P_Weakness": [
+            {
+                "setAttributesGroup": [
+                    "@Self",
+                    [
+                        "SlashDamage",
+                        "PierceDamage",
+                        "BluntDamage",
+                        "SlashStagger",
+                        "PierceStagger",
+                        "BluntStagger"
+                    ],
+                    "%Modif",
+                    "Tethmott_P_Weakness",
+                    {
+                        "mult": [
+                            {
+                                "getStatus": [
+                                    "P_Weakness",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            10
+                        ]
+                    }
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Statuses/Tethmott_P_Weakness/Update",
+                    {
+                        "get": [
+                            "scene"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "SceneEnd": [
+            {
+                "ifelse": [
+                    {
+                        "notEquals": [
+                            {
+                                "setUnitDataElem": [
+                                    "@Self",
+                                    "Statuses/Tethmott_P_Weakness/Update",
+                                    0
+                                ]
+                            },
+                            {
+                                "get": [
+                                    "scene"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "statusClearSelf": []
+                        }
+                    ]
+                ]
+            }
+        ],
+        "Removed-Tethmott_P_Weakness": [
+            {
+                "eraseAttributesGroup": [
+                    "@Self",
+                    [
+                        "SlashDamage",
+                        "PierceDamage",
+                        "BluntDamage",
+                        "SlashStagger",
+                        "PierceStagger",
+                        "BluntStagger"
+                    ],
+                    "%Modif",
+                    "Tethmott_P_Weakness"
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Max Stack: 10",
+        "Receive +10% [b][color=ff6464]Damage[/color][/b] and [b][color=ffff64]Stagger[/color][/b] per stack.",
+        "[b][color=ffffff][lb]Scene End][/color][/b] If no stacks were gained this scene, remove all stacks."
+    ]
+}

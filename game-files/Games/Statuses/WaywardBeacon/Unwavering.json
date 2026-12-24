@@ -7,33 +7,23 @@
             {
                 "ifelse": [
                     {
-                        "varCall": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    2
-                                ]
-                            },
-                            "contains",
+                        "damageTypeIs": [
                             "Tremor"
                         ]
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
-                                0
+                            "setDamageModif": [
+                                "nullifyModif",
+                                "Unwavering",
+                                true
                             ]
                         },
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
-                                0
+                            "setStaggerModif": [
+                                "nullifyModif",
+                                "Unwavering",
+                                true
                             ]
                         }
                     ]

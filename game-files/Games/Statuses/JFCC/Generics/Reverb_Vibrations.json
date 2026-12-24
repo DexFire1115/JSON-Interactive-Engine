@@ -1,0 +1,69 @@
+{
+    "Name": "Reverb Vibrations",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ConfirmStatus-TremorBurst": [
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Statuses/JFCC_Generic_Reverb_Vibrations/EnemyState",
+                    {
+                        "orBool": [
+                            {
+                                "hasStatus": [
+                                    "Staggered"
+                                ]
+                            },
+                            {
+                                "lte": [
+                                    {
+                                        "getAttribute": [
+                                            "",
+                                            "MaxStagger",
+                                            0
+                                        ]
+                                    },
+                                    0
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "Caused-TremorBurst": [
+            {
+                "ifelse": [
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            "Statuses/JFCC_Generic_Reverb_Vibrations/EnemyState",
+                            false
+                        ]
+                    },
+                    [
+                        {
+                            "dealDamage": [
+                                {
+                                    "div": [
+                                        {
+                                            "getStatus": [
+                                                "Tremor",
+                                                0
+                                            ]
+                                        },
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "When Triggering [b][color=ffff50]Tremor Burst[/color][/b] against an already [b][color=ffff64]Staggered[/color][/b] enemy or an enemy without [b][color=ffff64]Stagger Resistance[/color][/b], they take [b][color=ff6464]Damage[/color][/b] = half their [b][color=cccc50]Tremor[/color][/b]."
+    ]
+}

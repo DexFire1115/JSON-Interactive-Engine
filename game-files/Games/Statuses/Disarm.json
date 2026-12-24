@@ -1,6 +1,7 @@
 {
     "Name": "Disarm",
     "Color": "#50cc50",
+    "Type": "Debuff",
     "Conditions": {
         "Check": [
             {

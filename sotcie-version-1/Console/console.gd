@@ -73,7 +73,6 @@ func _on_input_text_submitted(new_text: String) -> void:
 		mutatedHistory.clear()
 		mutatedHistory.set(0, "")
 		historyIndex = 0
-	refreshConsole()
 	input.text = ""
 	
 func _on_logs_meta_clicked(meta: Variant) -> void:
@@ -188,6 +187,7 @@ func readCommand(text: String) -> int:
 			errorCode = await jCommand(args)
 			if(errorCode == -1): errorCode = failedCommand(args)
 	errorCommand(errorCode)
+	refreshConsole()
 	return errorCode
 
 func jCommand(args: PackedStringArray) -> int:
@@ -815,7 +815,7 @@ func damageCommand(args: PackedStringArray) -> int:
 	if(args.size() < 4): sdmg = hdmg
 	elif(!args[3].is_valid_int()): return 5
 	else: sdmg = int(args[3])
-	Functions.dealCombinedDamage([hdmg, sdmg, "Console", 0, 0, hdmg < 0, sdmg < 0], "Console", unit)
+	Functions.dealCombinedDamage([hdmg, sdmg, ["Console"], hdmg < 0, sdmg < 0], "Console", unit)
 	return 0
 
 func dmgVisual(unit: String, data: Array):

@@ -1,0 +1,77 @@
+{
+    "Name": "Vibration Compression",
+    "Cost": 3,
+    "PreText": [
+    ],
+    "Check": [
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "Boost",
+                        false,
+                        "@Action"
+                    ]
+                },
+                [
+                    {
+                        "changePower": [
+                            2
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "PierceOffense",
+            "Dice": 8,
+            "Base": 5,
+            "ClashWin": [
+                {
+                    "setVar": [
+                        "Boost",
+                        true,
+                        "@Action"
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Increase the [b][color=ffffff]Power[/color][/b] of the remaining dice by 2."
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 6,
+            "Base": 0,
+            "Hit": [
+                {
+                    "tremorBurstWithCost": [
+                        2
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=ffff50]Tremor Burst[/color][/b], reduce target's [b][color=cccc50]Tremor[/color][/b] by 2."
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 6,
+            "Base": 0,
+            "Hit": [
+                {
+                    "tremorBurstWithCost": [
+                        2
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=ffff50]Tremor Burst[/color][/b], reduce target's [b][color=cccc50]Tremor[/color][/b] by 2."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

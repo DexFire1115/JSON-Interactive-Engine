@@ -1,0 +1,50 @@
+{
+    "Name": "District 20 Robber",
+    "Color": "#776a64",
+    "Type": "Human",
+    "Class": "Canard",
+    "Attributes": {
+        "CurrentHealth": 40,
+        "MaxHealth": 40,
+        "CurrentStagger": 20,
+        "MaxStagger": 20,
+        "CurrentLight": 3,
+        "MaxLight": 3,
+        "LightRegen": 1,
+        "SpeedDiceSize": 4,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": 0,
+        "PierceDamage": 0,
+        "BluntDamage": 2,
+        "SlashStagger": 0,
+        "PierceStagger": -1,
+        "BluntStagger": 1,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/District_20_Robber/Oi_Oi",
+        "JFCC/Generics/District_20_Robber/Thisll_Sting",
+        "JFCC/Generics/District_20_Robber/Found_a_Gap",
+        "JFCC/Generics/District_20_Robber/Blimey"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Cant_Keep_Up",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

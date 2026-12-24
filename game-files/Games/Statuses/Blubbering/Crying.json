@@ -1,0 +1,45 @@
+{
+    "Name": "Crying Eyes",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Staggered": [
+            {
+                "loop": [
+                    {
+                        "getEnemiesArr": [
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Sinking",
+                                5,
+                                {
+                                    "getVar": [
+                                        "U"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "U"
+                ]
+            }
+        ],
+        "Removed-Staggered": [
+            {
+                "setAttributeModif": [
+                    "@Self",
+                    "SpeedDiceAmt",
+                    "+Modif",
+                    "Blubbering_Crying",
+                    -1
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "The first time in combat that [b][color=5064aa]Blubbering Toad[/color][/b] is [b][color=ffff64]Staggered[/color][/b], all enemies gain 5 [b][color=5064cc]Sinking[/color][/b]. Once the Toad recovers from [b][color=ffff64]Stagger[/color][/b], it has 1 less [b][color=ffaa64]Speed Die[/color][/b] for the rest of combat."
+    ]
+}

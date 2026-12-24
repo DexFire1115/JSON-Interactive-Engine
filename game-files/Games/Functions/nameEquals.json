@@ -1,0 +1,30 @@
+{
+    "Args": [
+        "source",
+        "name"
+    ],
+    "Defaults": [
+    ],
+    "Sequence": [
+        {
+            "equals": [
+                {
+                    "getVar": [
+                        "name"
+                    ]
+                },
+                {
+                    "getUnitDataElem": [
+                        {
+                            "getVar": [
+                                "source"
+                            ]
+                        },
+                        "Name",
+                        ""
+                    ]
+                }
+            ]
+        }
+    ]
+}

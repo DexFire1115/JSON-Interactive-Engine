@@ -1,0 +1,118 @@
+{
+    "Name": "[E.G.O.] Pressurized Flames",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ConfirmStatus-Burn": [
+            {
+                "setVar": [
+                    "aidPath",
+                    "Vars/Eldric_Pressurized_Inflictor_AID"
+                ]
+            },
+            {
+                "setVar": [
+                    "boolPath",
+                    "Vars/Eldric_Pressurized_Inflictor_Bool"
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "notBool": [
+                            {
+                                "equals": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            {
+                                                "getVar": [
+                                                    "aidPath"
+                                                ]
+                                            },
+                                            -1
+                                        ]
+                                    },
+                                    {
+                                        "getVar": [
+                                            "Action",
+                                            0
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "setUnitDataElem": [
+                                "@Self",
+                                {
+                                    "getVar": [
+                                        "aidPath"
+                                    ]
+                                },
+                                {
+                                    "getVar": [
+                                        "Action",
+                                        0
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "setUnitDataElem": [
+                                "@Self",
+                                {
+                                    "getVar": [
+                                        "boolPath"
+                                    ]
+                                },
+                                true
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            {
+                                "getVar": [
+                                    "boolPath"
+                                ]
+                            },
+                            false
+                        ]
+                    },
+                    [
+                        {
+                            "refCall": [
+                                "statusArr",
+                                "set",
+                                1,
+                                {
+                                    "add": [
+                                        {
+                                            "refCall": [
+                                                "statusArr",
+                                                "get",
+                                                1
+                                            ]
+                                        },
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Once per skill, when inflicting [b][color=cc6450]Burn[/color][/b], inflict 1 more."
+    ]
+}

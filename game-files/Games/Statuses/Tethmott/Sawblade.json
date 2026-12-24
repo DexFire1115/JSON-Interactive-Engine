@@ -1,0 +1,72 @@
+{
+    "Name": "Sawblade",
+    "Color": "#fff0ee",
+    "MaxStack": 10,
+    "Conditions": {
+        "Hit": [
+            {
+                "statusInflict": [
+                    "Tethmott/SawbladeTrigger"
+                ]
+            }
+        ],
+        "ClashLose": [
+            {
+                "ifelse": [
+                    {
+                        "equals": [
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    "Statuses/Tethmott_Sawblade/LoseScene",
+                                    0
+                                ]
+                            },
+                            {
+                                "get": [
+                                    "scene"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        "return"
+                    ]
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Statuses/Tethmott_Sawblade/LoseScene",
+                    {
+                        "get": [
+                            "scene"
+                        ]
+                    }
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Tethmott/Sawblade",
+                    -1,
+                    "@Self"
+                ]
+            }
+        ],
+        "SceneEnd": [
+            {
+                "statusInflict": [
+                    "Tethmott/Sawblade",
+                    -1,
+                    "@Self"
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Max Stack: 10.",
+        "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=fff0ee]Sawblade[/color][/b] and inflict 1 [b][color=50aacc]% Weakness[/color][/b]. If target has 2+ [b][color=50aacc]% Weakness[/color][/b], deal 4 Slash [b][color=ff6464]Damage[/color][/b] and inflict 1 [b][color=ffaa64]Bind[/color][/b].",
+        "[b][color=ff6464][lb]Clash Lose][/color][/b] -1 stack.",
+        "[b][color=ffffff][lb]Scene End][/color][/b], -1 stack."
+    ]
+}

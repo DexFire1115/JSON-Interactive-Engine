@@ -1,0 +1,85 @@
+{
+    "Name": "Heat Transfer",
+    "Cost": 2,
+    "OnUse": [
+        {
+            "statusInflict": [
+                "Burn",
+                3,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "BlazeSelf",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ff6480][lb]Proactive][/color][/b] This skill cannot have its target changed, such as through interception.",
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 3 [b][color=cc6450]Burn[/color][/b], then trigger [b][color=ff6450]Blaze[/color][/b] on self, spreading [b][color=cc6450]Burn[/color][/b] to enemies instead of allies."
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 8,
+            "Base": 0,
+            "Text": [
+            ]
+        },
+        {
+            "Type": "Block",
+            "Dice": 8,
+            "Base": 0,
+            "Text": [
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Hit": [
+                {
+                    "Modules/TransferralEdge": [
+                        3
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Transfer up to 3 of an Ailment from self to target."
+            ]
+        }
+    ],
+    "OnStagger": [
+        {
+            "dealDamage": [
+                {
+                    "mult": [
+                        {
+                            "getStatus": [
+                                "Bleed",
+                                0
+                            ]
+                        },
+                        3
+                    ]
+                }
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "statusInflict": [
+                "Poise",
+                2,
+                "@Self"
+            ]
+        }
+    ],
+    "PostText": [
+        "[b][color=ffff64][lb]On Stagger][/color][/b] The target takes [b][color=ff6464]Damage[/color][/b] = 3x their [b][color=cc5064]Bleed[/color][/b].",
+        "[b][color=ffffff][lb]After Use][/color][/b] Gain 2 [b][color=aacccc]Poise[/color][/b]."
+    ]
+}

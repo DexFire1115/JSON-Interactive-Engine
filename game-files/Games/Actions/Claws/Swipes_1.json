@@ -84,41 +84,17 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            2
-                                        ]
-                                    }
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "ClashWinReduce",
+                                    -2
                                 ]
                             },
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    1,
-                                    {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            2
-                                        ]
-                                    }
+                                "setStaggerModif": [
+                                    "+Modif",
+                                    "ClashWinReduce",
+                                    -2
                                 ]
                             }
                         ]

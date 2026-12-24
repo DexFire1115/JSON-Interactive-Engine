@@ -1,0 +1,30 @@
+{
+    "Name": "Open Wound",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ConfirmDamage": [
+            {
+                "ifelse": [
+                    {
+                        "hasStatus": [
+                            "Bleed"
+                        ]
+                    },
+                    [
+                        {
+                            "setDamageModif": [
+                                "+Modif",
+                                "Open_Wound",
+                                1
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "On hit, deal +1 [b][color=ff6464]Damage[/color][/b] if the target has [b][color=cc5064]Bleed[/color][/b]."
+    ]
+}

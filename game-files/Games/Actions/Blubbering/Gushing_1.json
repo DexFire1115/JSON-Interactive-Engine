@@ -1,0 +1,57 @@
+{
+    "Name": "Gushing Gloom",
+    "Cost": 2,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "BluntOffense",
+            "Dice": 10,
+            "Base": 0,
+            "Check": [
+                {
+                    "changePower": [
+                        {
+                            "forEvery": [
+                                {
+                                    "getStatus": [
+                                        "Sinking",
+                                        0
+                                    ]
+                                },
+                                2,
+                                0,
+                                999
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ffff][lb]Check][/color][/b] [b][color=ffffff]Power[/color][/b] +1 for every 2 [b][color=5064cc]Sinking[/color][/b] on the target."
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Hit": [
+                {
+                    "dealDamage": [
+                        {
+                            "getStatus": [
+                                "Sinking",
+                                0
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Deal extra [b][color=ff6464]Damage[/color][/b] = the target's [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

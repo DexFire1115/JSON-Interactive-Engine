@@ -1,0 +1,47 @@
+{
+    "Name": "Depressive Song",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ClashLose": [
+            {
+                "ifelse": [
+                    {
+                        "varCall": [
+                            {
+                                "getDieType": [
+                                    {
+                                        "getUnitProp": [
+                                            "",
+                                            "dieData"
+                                        ]
+                                    }
+                                ]
+                            },
+                            "contains",
+                            "Evade"
+                        ]
+                    },
+                    [
+                        "return"
+                    ]
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Sinking",
+                    1,
+                    "@Self"
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Sinking",
+                    1
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

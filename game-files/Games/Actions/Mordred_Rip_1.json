@@ -216,25 +216,13 @@
                                 ]
                             },
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "Powered_Strike",
                                     {
-                                        "add": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
-                                            {
-                                                "getVar": [
-                                                    "Powered_Strike_Dmg",
-                                                    0
-                                                ]
-                                            }
+                                        "getVar": [
+                                            "Powered_Strike_Dmg",
+                                            0
                                         ]
                                     }
                                 ]

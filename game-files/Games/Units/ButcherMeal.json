@@ -1,0 +1,42 @@
+{
+    "Name": "Unseasoned Meal",
+    "Color": "#cc5032",
+    "Type": "Corpse",
+    "Class": "N/A",
+    "Attributes": {
+        "CurrentHealth": 2,
+        "MaxHealth": 16,
+        "CurrentStagger": 0,
+        "MaxStagger": 0,
+        "CurrentLight": 0,
+        "MaxLight": 0,
+        "LightRegen": 0,
+        "SpeedDiceSize": 0,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 0,
+        "EmotionPoints": 0,
+        "SlashDamage": 0,
+        "PierceDamage": 0,
+        "BluntDamage": 0,
+        "SlashStagger": 0,
+        "PierceStagger": 0,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Butcher/Hot",
+                1,
+                "@Self"
+            ]
+        }
+    ]
+}

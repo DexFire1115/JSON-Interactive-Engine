@@ -1,0 +1,43 @@
+{
+    "Name": "Head Hooligan",
+    "Color": "#8080aa",
+    "Type": "Human (Leader)",
+    "Class": "Canard",
+    "Attributes": {
+        "CurrentHealth": 50,
+        "MaxHealth": 50,
+        "CurrentStagger": 35,
+        "MaxStagger": 35,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 2,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "SlashDamage": 0,
+        "PierceDamage": 1,
+        "BluntDamage": -1,
+        "SlashStagger": 1,
+        "PierceStagger": 0,
+        "BluntStagger": -2,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Head_Hooligan/Spiked_Bat",
+        "JFCC/Generics/Head_Hooligan/Defensive_Stance",
+        "JFCC/Generics/Head_Hooligan/Thrash",
+        "JFCC/Generics/Head_Hooligan/Smack"
+    ],
+    "Initialize": [
+    ],
+    "Teardown": [
+    ]
+}

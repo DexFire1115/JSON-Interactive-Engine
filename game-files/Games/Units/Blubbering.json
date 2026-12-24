@@ -1,0 +1,56 @@
+{
+    "Name": "Blubbering Toad",
+    "Color": "#5064aa",
+    "Type": "Abnormality",
+    "Class": "ZAYIN-01",
+    "Attributes": {
+        "CurrentHealth": 120,
+        "MaxHealth": 120,
+        "CurrentStagger": 80,
+        "MaxStagger": 80,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 5,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 4,
+        "EmotionPoints": 0,
+        "SlashDamage": 0,
+        "PierceDamage": 1,
+        "BluntDamage": 0,
+        "SlashStagger": 0,
+        "PierceStagger": 0,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Blubbering/Melty_1",
+        "Blubbering/Croak_1",
+        "Blubbering/Gloomy_1",
+        "Blubbering/Cavernous_1",
+        "Blubbering/Gushing_1"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Blubbering/Crying",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Blubbering/Depressive",
+                1,
+                "@Self"
+            ]
+        }
+    ]
+}

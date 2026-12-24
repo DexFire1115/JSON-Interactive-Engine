@@ -1,0 +1,109 @@
+{
+    "Args": [
+        "unit",
+        "filterTypes"
+    ],
+    "Defaults": [
+        "@Self",
+        []
+    ],
+    "Sequence": [
+        {
+            "setVar": [
+                "statusData",
+                {
+                    "toDataTree": [
+                        {
+                            "varCall": [
+                                {
+                                    "getUnitData": [
+                                        {
+                                            "getVar": [
+                                                "unit"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "dget",
+                                "Statuses",
+                                {}
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "varCall": [
+                {
+                    "varCall": [
+                        {
+                            "refCall": [
+                                "statusData",
+                                "keys"
+                            ]
+                        },
+                        "filter",
+                        {
+                            "lambda": [
+                                "filterType",
+                                [
+                                    {
+                                        "refCall": [
+                                            "filterTypes",
+                                            "has",
+                                            {
+                                                "refCall": [
+                                                    "statusData",
+                                                    "dget",
+                                                    {
+                                                        "concat": [
+                                                            {
+                                                                "getAnyVar": [
+                                                                    "x"
+                                                                ]
+                                                            },
+                                                            "/Type"
+                                                        ]
+                                                    },
+                                                    "Status"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "x"
+                            ]
+                        }
+                    ]
+                },
+                "map",
+                {
+                    "lambda": [
+                        "toFiles",
+                        [
+                            {
+                                "refCall": [
+                                    "statusData",
+                                    "dget",
+                                    {
+                                        "concat": [
+                                            {
+                                                "getAnyVar": [
+                                                    "x"
+                                                ]
+                                            },
+                                            "/File"
+                                        ]
+                                    },
+                                    ""
+                                ]
+                            }
+                        ],
+                        "x"
+                    ]
+                }
+            ]
+        }
+    ]
+}

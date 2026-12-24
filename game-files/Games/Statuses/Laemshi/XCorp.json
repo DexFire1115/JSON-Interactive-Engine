@@ -50,25 +50,13 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
+                            "setDamageModif": [
+                                "+Modif",
+                                "XCorpBlunt",
                                 {
-                                    "add": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                0
-                                            ]
-                                        },
-                                        {
-                                            "getVar": [
-                                                "amt",
-                                                1
-                                            ]
-                                        }
+                                    "getVar": [
+                                        "amt",
+                                        0
                                     ]
                                 }
                             ]
@@ -95,25 +83,13 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
+                            "setStaggerModif": [
+                                "+Modif",
+                                "XCorpBlunt",
                                 {
-                                    "add": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                1
-                                            ]
-                                        },
-                                        {
-                                            "getVar": [
-                                                "amt",
-                                                1
-                                            ]
-                                        }
+                                    "getVar": [
+                                        "amt",
+                                        0
                                     ]
                                 }
                             ]

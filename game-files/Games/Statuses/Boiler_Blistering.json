@@ -1,0 +1,123 @@
+{
+    "Name": "Blistering",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Check": [
+            {
+                "ifelse": [
+                    {
+                        "equals": [
+                            {
+                                "getAction": [
+                                    -1,
+                                    "name",
+                                    ""
+                                ]
+                            },
+                            "Boiler_Hellish"
+                        ]
+                    },
+                    [
+                        {
+                            "changePower": [
+                                3
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "Caused-Burn": [
+            {
+                "ifelse": [
+                    {
+                        "hasStatus": [
+                            "Bleed"
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Blisters",
+                                1
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "andBool": [
+                            {
+                                "gte": [
+                                    {
+                                        "getStatus": [
+                                            "Blisters",
+                                            0
+                                        ]
+                                    },
+                                    3
+                                ]
+                            },
+                            {
+                                "lte": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Vars/Boiler_Blistering",
+                                            0
+                                        ]
+                                    },
+                                    3
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "changeEmotion": [
+                                1
+                            ]
+                        },
+                        {
+                            "setUnitDataElem": [
+                                "@Self",
+                                "Vars/Boiler_Blistering",
+                                {
+                                    "add": [
+                                        {
+                                            "getUnitDataElem": [
+                                                "@Self",
+                                                "Vars/Boiler_Blistering",
+                                                0
+                                            ]
+                                        },
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "SceneEnd": [
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Vars/Boiler_Blistering",
+                    0
+                ]
+            }
+        ],
+        "AfterUse": [
+            {
+                "statusClearSelf": []
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

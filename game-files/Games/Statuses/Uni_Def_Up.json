@@ -11,30 +11,16 @@
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    0,
+                "setDamageModif": [
+                    "+postModif",
+                    "Uni_Def_Up",
                     {
                         "min": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    0
-                                ]
-                            },
+                            0,
                             {
                                 "max": [
                                     {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
+                                        "negate": [
                                             {
                                                 "getStatus": [
                                                     "Uni_Def_Up",
@@ -48,10 +34,8 @@
                                         "sub": [
                                             1,
                                             {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    3
+                                                "getDamage": [
+                                                    
                                                 ]
                                             }
                                         ]
@@ -63,30 +47,16 @@
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    1,
+                "setStaggerModif": [
+                    "+postModif",
+                    "Uni_Def_Up",
                     {
                         "min": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    1
-                                ]
-                            },
+                            0,
                             {
                                 "max": [
                                     {
-                                        "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    1
-                                                ]
-                                            },
+                                        "negate": [
                                             {
                                                 "getStatus": [
                                                     "Uni_Def_Up",
@@ -100,10 +70,8 @@
                                         "sub": [
                                             1,
                                             {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    4
+                                                "getStagger": [
+                                                    
                                                 ]
                                             }
                                         ]

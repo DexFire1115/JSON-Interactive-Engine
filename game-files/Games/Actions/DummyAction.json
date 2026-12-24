@@ -35,19 +35,17 @@
             ],
             "ConfirmDamage": [
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        0,
-                        0
+                    "setDamageModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
-                        0
+                    "setStaggerModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 }
             ],
@@ -76,19 +74,17 @@
             ],
             "ConfirmDamage": [
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        0,
-                        0
+                    "setDamageModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
-                        0
+                    "setStaggerModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 }
             ],
@@ -117,19 +113,17 @@
             ],
             "ConfirmDamage": [
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        0,
-                        0
+                    "setDamageModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
-                        0
+                    "setStaggerModif": [
+                        "nullifyModif",
+                        "NoDamage",
+                        true
                     ]
                 }
             ],

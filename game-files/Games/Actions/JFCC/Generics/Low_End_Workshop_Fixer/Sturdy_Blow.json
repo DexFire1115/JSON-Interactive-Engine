@@ -1,0 +1,42 @@
+{
+    "Name": "Sturdy Blow",
+    "Cost": 2,
+    "OnUse": [
+        {
+            "statusInflict": [
+                "Protection",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 1 [b][color=5080cc]Protection[/color][/b]."
+    ],
+    "Dice": [
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 5,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "TremorBurst"
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=ffff50]Tremor Burst[/color][/b]"
+            ]
+        },
+        {
+            "Type": "Block",
+            "Dice": 4,
+            "Base": 0,
+            "Text": [
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

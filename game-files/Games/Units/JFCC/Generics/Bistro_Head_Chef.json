@@ -1,0 +1,57 @@
+{
+    "Name": "Bistro Head Chef",
+    "Color": "#ccaabb",
+    "Type": "Human",
+    "Class": "Urban Myth",
+    "Attributes": {
+        "CurrentHealth": 50,
+        "MaxHealth": 50,
+        "CurrentStagger": 30,
+        "MaxStagger": 30,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "SlashDamage": -2,
+        "PierceDamage": 0,
+        "BluntDamage": 1,
+        "SlashStagger": 0,
+        "PierceStagger": 1,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Backstreets_Butcher/Appetite",
+        "JFCC/Generics/Backstreets_Butcher/Cooking_Prep",
+        "JFCC/Generics/Backstreets_Butcher/Ingredient_Hunt",
+        "JFCC/Generics/Bistro_Head_Chef/I_Can_Cook_Anything"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Instant_Cooking",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "JFCC/Generics/Open_Wound",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

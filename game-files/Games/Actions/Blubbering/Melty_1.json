@@ -1,0 +1,46 @@
+{
+    "Name": "Melty Eyeball",
+    "Cost": 1,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "BluntOffense",
+            "Dice": 6,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Sinking",
+                        2
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 2 [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Hit": [
+                {
+                    "dealDamage": [
+                        {
+                            "getStatus": [
+                                "Sinking",
+                                0
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Deal extra [b][color=ff6464]Damage[/color][/b] = the target's [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        },
+    ],
+    "PostText": [
+    ]
+}

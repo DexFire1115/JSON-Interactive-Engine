@@ -1,0 +1,50 @@
+{
+    "Name": "Low-End Workshop Rep",
+    "Color": "#aa0044",
+    "Type": "Human (Leader)",
+    "Class": "Grade 6",
+    "Attributes": {
+        "CurrentHealth": 60,
+        "MaxHealth": 60,
+        "CurrentStagger": 35,
+        "MaxStagger": 35,
+        "CurrentLight": 6,
+        "MaxLight": 6,
+        "LightRegen": 2,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "SlashDamage": 1,
+        "PierceDamage": 0,
+        "BluntDamage": -1,
+        "SlashStagger": 0,
+        "PierceStagger": -2,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Low_End_Workshop_Rep/Rev_Up",
+        "JFCC/Generics/Low_End_Workshop_Rep/Clamp",
+        "JFCC/Generics/Low_End_Workshop_Rep/Recharge",
+        "JFCC/Generics/Low_End_Workshop_Rep/Vibration_Compression"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Reverb_Vibrations",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

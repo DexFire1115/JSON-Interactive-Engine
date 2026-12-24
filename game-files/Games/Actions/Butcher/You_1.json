@@ -1,0 +1,362 @@
+{
+    "Name": "You Could Be Served Well... Hm?",
+    "Cost": 2,
+    "OnUse": [
+        {
+            "ifelse": [
+                {
+                    "gte": [
+                        {
+                            "getStatus": [
+                                "Butcher/MealPrep",
+                                0,
+                                "@Self"
+                            ]
+                        },
+                        5
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            "Butcher/MealPrep",
+                            -2,
+                            "@Self"
+                        ]
+                    },
+                    {
+                        "setVar": [
+                            "OnUseBoost",
+                            true,
+                            "@Action"
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "setVar": [
+                "statusTarget",
+                {
+                    "getSingleTarget": [
+                    ]
+                },
+                "@Action"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] If at 5+ [b][color=ff5032]Meal Prep[/color][/b], grant all Dice +1 [b][color=ffffff]Power[/color][/b] and increase all inflictions to target by 1."
+    ],
+    "Check": [
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "OnUseBoost",
+                        false,
+                        "@Action"
+                    ]
+                },
+                [
+                    {
+                        "changePower": [
+                            1
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "ConfirmStatus": [
+        {
+            "ifelse": [
+                {
+                    "notBool": [
+                        {
+                            "andSet": [
+                                {
+                                    "equals": [
+                                        {
+                                            "getSingleTarget": [
+                                            ]
+                                        },
+                                        {
+                                            "getVar": [
+                                                "statusTarget",
+                                                "",
+                                                "@Action"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "greaterThan": [
+                                        {
+                                            "refCall": [
+                                                "statusArr",
+                                                "get",
+                                                1
+                                            ]
+                                        },
+                                        0
+                                    ]
+                                },
+                                {
+                                    "getVar": [
+                                        "OnUseBoost",
+                                        false,
+                                        "@Action"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                [
+                    "return"
+                ]
+            ]
+        },
+        {
+            "changeStatusInfliction": [
+                1
+            ]
+        }
+    ],
+    "Caused-Butcher_MealPrep": [
+        {
+            "ifelse": [
+                {
+                    "notBool": [
+                        {
+                            "equals": [
+                                {
+                                    "getSingleTarget": [
+                                    ]
+                                },
+                                {
+                                    "getVar": [
+                                        "statusTarget",
+                                        "",
+                                        "@Action"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                [
+                    "return"
+                ]
+            ]
+        },
+        {
+            "setVar": [
+                "MealPrepInflict",
+                {
+                    "add": [
+                        {
+                            "getVar": [
+                                "MealPrepInflict",
+                                0,
+                                "@Action"
+                            ]
+                        },
+                        {
+                            "refCall": [
+                                "statusArr",
+                                "get",
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "@Action"
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 4,
+            "Base": 2,
+            "ClashWin": [
+                {
+                    "statusInflict": [
+                        "Butcher/MealPrep",
+                        3
+                    ]
+                }
+            ],
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Paralyze",
+                        1
+                    ]
+                },
+                {
+                    "statusInflict": [
+                        "Butcher/MealPrep",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Inflict 3 [b][color=ff5032]Meal Prep[/color][/b].",
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 1 [b][color=ccaa50]Paralyze[/color][/b] and 1 [b][color=ff5032]Meal Prep[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "ClashWin": [
+                {
+                    "statusInflict": [
+                        "Butcher/MealPrep",
+                        2
+                    ]
+                }
+            ],
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Bleed",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Inflict 2 [b][color=ff5032]Meal Prep[/color][/b].",
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 1 [b][color=cc5064]Bleed[/color][/b]."
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Check": [
+                {
+                    "ifelse": [
+                        {
+                            "gte": [
+                                {
+                                    "getStatus": [
+                                        "Butcher/MealPrep",
+                                        0
+                                    ]
+                                },
+                                5
+                            ]
+                        },
+                        [
+                            {
+                                "setUnitDataElem": [
+                                    "@Self",
+                                    "FixedMax",
+                                    {
+                                        "add": [
+                                            1,
+                                            {
+                                                "getUnitDataElem": [
+                                                    "@Self",
+                                                    "FixedMax",
+                                                    0
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "ClashWin": [
+                {
+                    "statusInflict": [
+                        "Butcher/MealPrep",
+                        2
+                    ]
+                }
+            ],
+            "Hit": [
+                {
+                    "ifelse": [
+                        {
+                            "lte": [
+                                {
+                                    "getStatus": [
+                                        "Butcher/MealPrep",
+                                        0,
+                                        "@Self"
+                                    ]
+                                },
+                                8
+                            ]
+                        },
+                        [
+                            {
+                                "statusInflict": [
+                                    "Butcher/MealPrep",
+                                    {
+                                        "getStatus": [
+                                            "Butcher/MealPrep",
+                                            0
+                                        ]
+                                    },
+                                    "@Self"
+                                ]
+                            },
+                            {
+                                "setStatus": [
+                                    "Butcher/MealPrep",
+                                    0
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "Crit": [
+                {
+                    "statusInflict": [
+                        "Bleed",
+                        3
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ffff][lb]Check][/color][/b] If target has 5+ [b][color=ff5032]Meal Prep[/color][/b], roll the maximum value.",
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Inflict 2 [b][color=ff5032]Meal Prep[/color][/b].",
+                "[b][color=64ff64][lb]Hit][/color][/b] If at 5- [b][color=ff5032]Meal Prep[/color][/b], siphon all [b][color=ff5032]Meal Prep[/color][/b].",
+                "[b][color=64ffff][lb]Crit][/color][/b] Inflict 5 [b][color=cc5064]Bleed[/color][/b]."
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "statusInflict": [
+                "Appetite",
+                {
+                    "forEvery": [
+                        {
+                            "getVar": [
+                                "MealPrepInflict",
+                                0,
+                                "@Action"
+                            ]
+                        },
+                        5
+                    ]
+                },
+                "@Self"
+            ]
+        }
+    ],
+    "PostText": [
+        "[b][color=ffffff][lb]After Use][/color][/b] Gain 2 [b][color=ff3250]Appetite[/color][/b] for every 5 [b][color=ff5032]Meal Prep[/color][/b] infliction to the target."
+    ]
+}

@@ -1,0 +1,52 @@
+{
+    "Args": [
+        "fileArr",
+        "subpath"
+    ],
+    "Defaults": [
+        [],
+        ""
+    ],
+    "Sequence": [
+        {
+            "varCall": [
+                {
+                    "getVar": [
+                        "fileArr"
+                    ]
+                },
+                "map",
+                {
+                    "lambda": [
+                        "fileDataFetch",
+                        [
+                            {
+                                "propCall": [
+                                    "fileTree",
+                                    "dget",
+                                    {
+                                        "concat": [
+                                            {
+                                                "getAnyVar": [
+                                                    "x"
+                                                ]
+                                            },
+                                            "/",
+                                            {
+                                                "getAnyVar": [
+                                                    "subpath"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    ""
+                                ]
+                            }
+                        ],
+                        "x"
+                    ]
+                }
+            ]
+        }
+    ]
+}

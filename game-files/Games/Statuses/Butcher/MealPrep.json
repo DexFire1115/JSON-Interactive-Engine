@@ -1,0 +1,138 @@
+{
+    "Name": "Meal Prep",
+    "Color": "#ff5032",
+    "MaxStack": 10,
+    "Conditions": {
+        "SceneStartPost": [
+            {
+                "statusInflict": [
+                    {
+                        "ifelse": [
+                            {
+                                "nameEquals": [
+                                    "@Self",
+                                    "The Butcher"
+                                ]
+                            },
+                            [
+                                "Strength"
+                            ],
+                            [
+                                "Feeble"
+                            ]
+                        ]
+                    },
+                    {
+                        "forEvery": [
+                            {
+                                "getStatus": [
+                                    "Butcher/MealPrep",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            4,
+                            0,
+                            2
+                        ]
+                    },
+                    "@Self"
+                ]
+            }
+        ],
+        "Hit": [
+            {
+                "ifelse": [
+                    {
+                        "gte": [
+                            {
+                                "getStatus": [
+                                    "Butcher/MealPrep",
+                                    0
+                                ]
+                            },
+                            7
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Bleed",
+                                1
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "Applied-Staggered": [
+            {
+                "setVar": [
+                    "tempMealPrep",
+                    {
+                        "getStatus": [
+                            "Butcher/MealPrep"
+                        ]
+                    }
+                ]
+            },
+            {
+                "setStatus": [
+                    "Butcher/MealPrep",
+                    0,
+                    "@Self"
+                ]
+            },
+            {
+                "dealDamage": [
+                    {
+                        "mult": [
+                            {
+                                "getVar": [
+                                    "tempMealPrep",
+                                    0
+                                ]
+                            },
+                            -2
+                        ]
+                    },
+                    "@Self"
+                ]
+            }
+        ],
+        "SceneEnd": [
+            {
+                "statusInflict": [
+                    "Butcher/MealPrep",
+                    {
+                        "ifelse": [
+                            {
+                                "lte": [
+                                    {
+                                        "getStatus": [
+                                            "Butcher/MealPrep",
+                                            0
+                                        ]
+                                    },
+                                    3
+                                ]
+                            },
+                            [
+                                -1
+                            ],
+                            [
+                                -2
+                            ]
+                        ]
+                    },
+                    "@Self"
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Max Stack: 10.",
+        "When this unit gains [b][color=cc6450]Burn[/color][/b], take [b][color=ffff64]Stagger[/color][/b] by [b][color=cc6450]Burn[/color][/b] gained.",
+        "When this unit gains [b][color=aa64ff]Emotion Points[/color][/b], reduce stack by an equal amount."
+    ]
+}

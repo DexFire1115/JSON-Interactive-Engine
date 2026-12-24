@@ -1,0 +1,50 @@
+{
+    "Name": "Acute Low-Grade Fixer",
+    "Color": "#008080",
+    "Type": "Human",
+    "Class": "Grade 8",
+    "Attributes": {
+        "CurrentHealth": 40,
+        "MaxHealth": 40,
+        "CurrentStagger": 25,
+        "MaxStagger": 25,
+        "CurrentLight": 3,
+        "MaxLight": 3,
+        "LightRegen": 1,
+        "SpeedDiceSize": 10,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": 0,
+        "PierceDamage": 0,
+        "BluntDamage": 2,
+        "SlashStagger": 2,
+        "PierceStagger": -2,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Acute_Low_Grade_Fixer/Slash_and_Sidestep",
+        "JFCC/Generics/Acute_Low_Grade_Fixer/Poised_Reflex",
+        "JFCC/Generics/Acute_Low_Grade_Fixer/Back_Attack",
+        "JFCC/Generics/Acute_Low_Grade_Fixer/Sword_Smack"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Prowess_of_Grade_8_Fixer",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

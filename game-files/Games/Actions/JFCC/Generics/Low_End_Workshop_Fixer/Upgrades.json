@@ -1,0 +1,54 @@
+{
+    "Name": "Upgrades",
+    "Cost": 3,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 10,
+            "Base": 0,
+            "Text": [
+            ]
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 3,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Tremor",
+                        3
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 3 [b][color=cccc50]Tremor[/color][/b]."
+            ]
+        },
+        {
+            "Type": "Block",
+            "Dice": 6,
+            "Base": 0,
+            "Text": [
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "statusInflict": [
+                "Strength",
+                1,
+                {
+                    "queryUnit": [
+                        "Give 1 [b][color=cc5050]Strength[/color][/b] to an ally:"
+                    ]
+                }
+            ]
+        }
+    ],
+    "PostText": [
+        "[b][color=ffffff][lb]After Use][/color][/b] Give 1 [b][color=cc5050]Strength[/color][/b] to an ally."
+    ]
+}

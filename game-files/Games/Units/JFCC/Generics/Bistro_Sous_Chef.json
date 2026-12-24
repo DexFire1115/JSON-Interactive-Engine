@@ -1,0 +1,58 @@
+{
+    "Name": "Bistro Sous-Chef",
+    "Color": "#806470",
+    "Type": "Human",
+    "Class": "Urban Myth",
+    "Attributes": {
+        "CurrentHealth": 60,
+        "MaxHealth": 60,
+        "CurrentStagger": 35,
+        "MaxStagger": 35,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 2,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": -2,
+        "PierceDamage": 1,
+        "BluntDamage": 0,
+        "SlashStagger": -1,
+        "PierceStagger": 0,
+        "BluntStagger": 1,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Backstreets_Butcher/Appetite",
+        "JFCC/Generics/Backstreets_Butcher/Cruelty",
+        "JFCC/Generics/Backstreets_Butcher/Ingredient_Hunt",
+        "JFCC/Generics/Bistro_Sous_Chef/Keep_It_Fresh",
+        "JFCC/Generics/Bistro_Sous_Chef/Trim_The_Ingredients"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Emergency_Rations",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "JFCC/Generics/Open_Wound",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

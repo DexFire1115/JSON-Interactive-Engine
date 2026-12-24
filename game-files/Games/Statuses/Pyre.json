@@ -11,15 +11,7 @@
                             {
                                 "andBool": [
                                     {
-                                        "varCall": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    2
-                                                ]
-                                            },
-                                            "begins_with",
+                                        "damageTypeIs": [
                                             "Burn"
                                         ]
                                     },
@@ -48,57 +40,36 @@
                 "setVar": [
                     "dmgVal",
                     {
-                        "refCall": [
-                            "dmgArr",
-                            "get",
-                            0
+                        "getDamage": [
+
                         ]
                     }
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    0,
+                "setDamageModif": [
+                    "xModif",
+                    "Pyre",
                     {
-                        "add": [
+                        "ifelse": [
                             {
-                                "getVar": [
-                                    "dmgVal"
-                                ]
-                            },
-                            {
-                                "div": [
+                                "gte": [
                                     {
-                                        "getVar": [
-                                            "dmgVal"
+                                        "getStatus": [
+                                            "Pyre",
+                                            0,
+                                            "@Self"
                                         ]
                                     },
-                                    {
-                                        "ifelse": [
-                                            {
-                                                "gte": [
-                                                    {
-                                                        "getStatus": [
-                                                            "Pyre",
-                                                            0,
-                                                            "@Self"
-                                                        ]
-                                                    },
-                                                    5
-                                                ]
-                                            },
-                                            [
-                                                1
-                                            ],
-                                            [
-                                                2
-                                            ]
-                                        ]
-                                    }
+                                    5
                                 ]
-                            }
+                            },
+                            [
+                                2.0
+                            ],
+                            [
+                                1.5
+                            ]
                         ]
                     }
                 ]

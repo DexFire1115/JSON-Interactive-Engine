@@ -1,0 +1,38 @@
+{
+    "Args": [
+        "v1",
+        "v2"
+    ],
+    "Defaults": [
+    ],
+    "Sequence": [
+        {
+            "ifelse": [
+                {
+                    "equals": [
+                        {
+                            "getVar": [
+                                "v2"
+                            ]
+                        },
+                        null
+                    ]
+                },
+                [
+                    {
+                        "getVar": [
+                            "v1"
+                        ]
+                    }
+                ],
+                [
+                    {
+                        "getVar": [
+                            "v2"
+                        ]
+                    }
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,49 @@
+{
+    "Name": "Backstreet Butcher",
+    "Color": "#aa9080",
+    "Type": "Human",
+    "Class": "Urban Myth",
+    "Attributes": {
+        "CurrentHealth": 40,
+        "MaxHealth": 40,
+        "CurrentStagger": 20,
+        "MaxStagger": 20,
+        "CurrentLight": 4,
+        "MaxLight": 4,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": -2,
+        "PierceDamage": 2,
+        "BluntDamage": 0,
+        "SlashStagger": 0,
+        "PierceStagger": 0,
+        "BluntStagger": 1,
+    },
+    "Vars": {
+        "PersistOnDeath": false,
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "JFCC/Generics/Backstreets_Butcher/Appetite",
+        "JFCC/Generics/Backstreets_Butcher/Cruelty",
+        "JFCC/Generics/Backstreets_Butcher/Ingredient_Hunt"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "JFCC/Generics/Open_Wound",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "Teardown": [
+    ]
+}

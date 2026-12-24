@@ -24,10 +24,8 @@
                             {
                                 "gte": [
                                     {
-                                        "refCall": [
-                                            "dmgArr",
-                                            "get",
-                                            0
+                                        "getDamage": [
+                                            
                                         ]
                                     },
                                     {
@@ -48,10 +46,9 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
+                            "setDamageModif": [
+                                "fixedModif",
+                                "DontModif",
                                 {
                                     "sub": [
                                         {
@@ -74,7 +71,6 @@
                     ]
                 ]
             }
-            
         ],
         "Removed-Staggered": [
             {

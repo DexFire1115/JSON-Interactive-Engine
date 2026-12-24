@@ -1,0 +1,61 @@
+{
+    "Name": "The Butcher",
+    "Color": "#cc5050",
+    "Type": "Human",
+    "Class": "Class 1",
+    "Attributes": {
+        "CurrentHealth": 55,
+        "MaxHealth": 55,
+        "CurrentStagger": 35,
+        "MaxStagger": 35,
+        "CurrentLight": 2,
+        "MaxLight": 5,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "EmotionPoints": 0,
+        "SlashDamage": 2,
+        "PierceDamage": 0,
+        "BluntDamage": -1,
+        "SlashStagger": 0,
+        "PierceStagger": -2,
+        "BluntStagger": -1,
+    },
+    "Vars": {
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Butcher/Sharpen_1",
+        "Butcher/Quick_1",
+        "Butcher/Fine_1",
+        "Butcher/You_1",
+        "Butcher/MAIN_1"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Butcher/Give",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Butcher/OR",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Butcher/Meal",
+                1,
+                "@Self"
+            ]
+        }
+    ]
+}

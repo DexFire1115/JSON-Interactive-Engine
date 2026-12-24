@@ -97,49 +97,25 @@
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        0,
+                    "setDamageModif": [
+                        "+Modif",
+                        "UmbrellaBuff",
                         {
-                            "add": [
-                                {
-                                    "refCall": [
-                                        "dmgArr",
-                                        "get",
-                                        0
-                                    ]
-                                },
-                                {
-                                    "getVar": [
-                                        "amt",
-                                        0
-                                    ]
-                                }
+                            "getVar": [
+                                "amt",
+                                0
                             ]
                         }
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
+                    "setStaggerModif": [
+                        "+Modif",
+                        "UmbrellaBuff",
                         {
-                            "add": [
-                                {
-                                    "refCall": [
-                                        "dmgArr",
-                                        "get",
-                                        1
-                                    ]
-                                },
-                                {
-                                    "getVar": [
-                                        "amt",
-                                        0
-                                    ]
-                                }
+                            "getVar": [
+                                "amt",
+                                0
                             ]
                         }
                     ]

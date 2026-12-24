@@ -1,0 +1,135 @@
+{
+    "Name": "Rev Up",
+    "Cost": 0,
+    "OnUse": [
+        {
+            "ifelse": [
+                {
+                    "gte": [
+                        {
+                            "getStatus": [
+                                "Tethmott/Fuel",
+                                0,
+                                "@Self"
+                            ]
+                        },
+                        5
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            "Tethmott/Fuel",
+                            -5,
+                            "@Self"
+                        ]
+                    },
+                    {
+                        "statusInflict": [
+                            "Tethmott/Sawblade",
+                            4,
+                            "@Self"
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Spend 5 [b][color=aa6450]Fuel[/color][/b] to gain 4 [b][color=fff0ee]Sawblade[/color][/b]."
+    ],
+    "ClashLose": [
+        {
+            "setVar": [
+                "lostClash",
+                true,
+                "@Action"
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "Evade",
+            "Dice": 4,
+            "Base": 0,
+            "Check": [
+                {
+                    "ifelse": [
+                        {
+                            "hasStatus": [
+                                "Tethmott/Sawblade",
+                                "@Self"
+                            ]
+                        },
+                        [
+                            {
+                                "changePower": [
+                                    2
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ffff][lb]Check][/color][/b] If this unit has [b][color=fff0ee]Sawblade[/color][/b], +2 [b][color=ffffff]Power[/color][/b]."
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "ifelse": [
+                {
+                    "orBool": [
+                        {
+                            "setVar": [
+                                "lostClash",
+                                false,
+                                "@Action"
+                            ]
+                        },
+                        {
+                            "lessThan": [
+                                {
+                                    "getStatus": [
+                                        "Tethmott/Fuel",
+                                        0,
+                                        "@Self"
+                                    ]
+                                },
+                                1
+                            ]
+                        }
+                    ]
+                },
+                [
+                    "return"
+                ]
+            ]
+        },
+        {
+            "selfQueryYN": [
+                "Spend 1 [b][color=aa6450]Fuel[/color][/b] to gain 2 [b][color=fff0ee]Sawblade[/color][/b]?",
+                [
+                    {
+                        "statusInflict": [
+                            "Tethmott/Fuel",
+                            -1,
+                            "@Self"
+                        ]
+                    },
+                    {
+                        "statusInflict": [
+                            "Tethmott/Sawblade",
+                            2,
+                            "@Self"
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "PostText": [
+        "[b][color=ffffff][lb]After Use][/color][/b] If this skill did not lose clash, may spend 1 [b][color=aa6450]Fuel[/color][/b] to gain 2 [b][color=fff0ee]Sawblade[/color][/b]."
+    ]
+}
