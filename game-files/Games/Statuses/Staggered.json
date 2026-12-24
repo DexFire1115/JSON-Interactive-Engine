@@ -111,19 +111,39 @@
         "ValidateDamage": [
             {
                 "setVar": [
-                    "temp",
+                    "damageData",
                     {
-                        "getResistance": [
+                        "toDataTree": [
                             {
-                                "getUnit": [
-                                    "@Self"
-                                ]
-                            },
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    2
+                                "ifelse": [
+                                    {
+                                        "equals": [
+                                            {
+                                                "typeof": [
+                                                    {
+                                                        "refCall": [
+                                                            "dmgArr",
+                                                            "get",
+                                                            0
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            27
+                                        ]
+                                    },
+                                    [
+                                        {
+                                            "refCall": [
+                                                "dmgArr",
+                                                "get",
+                                                0
+                                            ]
+                                        }
+                                    ],
+                                    [
+                                        {}
+                                    ]
                                 ]
                             }
                         ]
@@ -131,18 +151,40 @@
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    3,
+                "setVar": [
+                    "staggerData",
                     {
-                        "max": [
-                            0,
+                        "toDataTree": [
                             {
-                                "refCall": [
-                                    "temp",
-                                    "get",
-                                    0
+                                "ifelse": [
+                                    {
+                                        "equals": [
+                                            {
+                                                "typeof": [
+                                                    {
+                                                        "refCall": [
+                                                            "dmgArr",
+                                                            "get",
+                                                            1
+                                                        ]
+                                                    }
+                                                ]
+                                            },
+                                            27
+                                        ]
+                                    },
+                                    [
+                                        {
+                                            "refCall": [
+                                                "dmgArr",
+                                                "get",
+                                                1
+                                            ]
+                                        }
+                                    ],
+                                    [
+                                        {}
+                                    ]
                                 ]
                             }
                         ]
@@ -150,22 +192,93 @@
                 ]
             },
             {
-                "refCall": [
-                    "dmgArr",
-                    "set",
-                    4,
-                    {
-                        "max": [
-                            0,
-                            {
-                                "refCall": [
-                                    "temp",
-                                    "get",
-                                    1
+                "loop": [
+                    [
+                        "SlashAffinity",
+                        "PierceAffinity",
+                        "BluntAffinity"
+                    ],
+                    [
+                        {
+                            "ifelse": [
+                                {
+                                    "lessThan": [
+                                        {
+                                            "refCall": [
+                                                "damageData",
+                                                "dget",
+                                                {
+                                                    "concat": [
+                                                        "+postModif/",
+                                                        {
+                                                            "getVar": [
+                                                                "X"
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                0
+                                            ]
+                                        },
+                                        0
+                                    ]
+                                },
+                                [
+                                    {
+                                        "setDamageModif": [
+                                            "+postModif",
+                                            {
+                                                "getVar": [
+                                                    "X"
+                                                ]
+                                            },
+                                            0
+                                        ]
+                                    }
                                 ]
-                            }
-                        ]
-                    }
+                            ]
+                        },
+                        {
+                            "ifelse": [
+                                {
+                                    "lessThan": [
+                                        {
+                                            "refCall": [
+                                                "staggerData",
+                                                "dget",
+                                                {
+                                                    "concat": [
+                                                        "+postModif/",
+                                                        {
+                                                            "getVar": [
+                                                                "X"
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                0
+                                            ]
+                                        },
+                                        0
+                                    ]
+                                },
+                                [
+                                    {
+                                        "setStaggerModif": [
+                                            "+postModif",
+                                            {
+                                                "getVar": [
+                                                    "X"
+                                                ]
+                                            },
+                                            0
+                                        ]
+                                    }
+                                ]
+                            ]
+                        }
+                    ],
+                    "X"
                 ]
             }
         ],

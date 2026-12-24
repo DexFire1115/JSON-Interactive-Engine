@@ -13,22 +13,10 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
-                                {
-                                    "add": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                0
-                                            ]
-                                        },
-                                        1
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "+Modif",
+                                "Open_Wound",
+                                1
                             ]
                         }
                     ]

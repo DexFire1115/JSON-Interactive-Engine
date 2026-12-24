@@ -7,36 +7,16 @@
             {
                 "ifelse": [
                     {
-                        "varCall": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    2
-                                ]
-                            },
-                            "begins_with",
+                        "damageTypeIs": [
                             "Burn"
                         ]
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
-                                {
-                                    "div": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                0
-                                            ]
-                                        },
-                                        2
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "xModif",
+                                "Wrath",
+                                0.5
                             ]
                         }
                     ]
@@ -45,36 +25,16 @@
             {
                 "ifelse": [
                     {
-                        "varCall": [
-                            {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    2
-                                ]
-                            },
-                            "begins_with",
+                        "damageTypeIs": [
                             "Sinking"
                         ]
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
-                                {
-                                    "mult": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                1
-                                            ]
-                                        },
-                                        2
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "xModif",
+                                "Wrath",
+                                2.0
                             ]
                         }
                     ]

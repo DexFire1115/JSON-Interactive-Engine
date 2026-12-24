@@ -5,7 +5,7 @@
         {
             "ifelse": [
                 {
-                    "notEqual": [
+                    "notEquals": [
                         {
                             "getUnitDataElem": [
                                 "@Self",

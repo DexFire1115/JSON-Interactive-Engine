@@ -189,10 +189,7 @@
                                         {
                                             "lte": [
                                                 {
-                                                    "refCall": [
-                                                        "dmgArr",
-                                                        "get",
-                                                        0
+                                                    "getDamage": [
                                                     ]
                                                 },
                                                 0

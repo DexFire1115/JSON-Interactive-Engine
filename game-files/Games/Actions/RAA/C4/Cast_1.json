@@ -164,41 +164,17 @@
             ],
             "ConfirmDamage": [
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        0,
-                        {
-                            "sub": [
-                                {
-                                    "refCall": [
-                                        "dmgArr",
-                                        "get",
-                                        0
-                                    ]
-                                },
-                                5
-                            ]
-                        }
+                    "setDamageModif": [
+                        "+Modif",
+                        "ClashWinReduce",
+                        -5
                     ]
                 },
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
-                        {
-                            "sub": [
-                                {
-                                    "refCall": [
-                                        "dmgArr",
-                                        "get",
-                                        1
-                                    ]
-                                },
-                                5
-                            ]
-                        }
+                    "setStaggerModif": [
+                        "+Modif",
+                        "ClashWinReduce",
+                        -5
                     ]
                 }
             ],

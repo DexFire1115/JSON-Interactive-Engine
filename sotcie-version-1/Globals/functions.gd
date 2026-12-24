@@ -85,7 +85,7 @@ func varCall(variant, method: String, ...args: Array) -> Variant:
 func refCall(ref: String, method: String, ...args: Array) -> Variant:
 	var refval = getAnyVar(ref)
 	if(refval == null): 
-		print("ALERT ", method, " ", args)
+		print("ALERT ", ref, "." , method, " ", args)
 		return null
 	return Callable.create(refval, method).callv(args)
 
@@ -107,8 +107,8 @@ func parseRef(varName: String) -> String:
 func clearScope(stackName := ""):
 	if(stackName.is_empty()): stackName = "/".join(stack)
 	if(stackName.begins_with("*")): stackName = stackName.substr(1)
-	for k in references.keys():
-		if(k.contains(stackName)):
+	for k: String in references.keys():
+		if(k.split("/").has(stackName)):
 			references.erase(k)
 
 func sequence(stackName: String, calls := [], args := {}):
@@ -319,73 +319,43 @@ func rawSetVar(varName: String, value) -> Variant:
 func rawGetVar(varName: String, default = null) -> Variant:
 	return references.get(varName, default)
 
-func add(v1: int, v2: int) -> int:
-	return v1 + v2
+func add(v1: int, v2: int) -> int: return v1 + v2
+func addf(v1: float, v2: float) -> float: return v1 + v2
 
-func addf(v1: float, v2: float) -> float:
-	return v1 + v2
+func sub(v1: int, v2: int) -> int: return v1 - v2
+func subf(v1: float, v2: float) -> float: return v1 - v2
 
-func sub(v1: int, v2: int) -> int:
-	return v1 - v2
+func mult(v1: int, v2: int) -> int: return v1 * v2
+func multf(v1: float, v2: float) -> float: return v1 * v2
 
-func subf(v1: float, v2: float) -> float:
-	return v1 - v2
+@warning_ignore("integer_division")
+func div(v1: int, v2: int) -> int: return v1 / v2
+func divf(v1: float, v2: float) -> float: return v1 / v2
 
-func mult(v1: int, v2: int) -> int:
-	return v1 * v2
+func negate(v1: int) -> int: return -v1
+func negatef(v1: float) -> float: return -v1
 
-func multf(v1: float, v2: float) -> float:
-	return v1 * v2
+func mod(v1: int, v2: int) -> int: return v1 % v2
+func pi() -> float: return PI
+func concat(...args: Array) -> String: return "".join(args)
 
-func div(v1: int, v2: int) -> int:
-	@warning_ignore("integer_division")
-	return v1 / v2
+func equals(v1, v2) -> bool: return(v1 == v2)
+func notEquals(v1, v2) -> bool: return(v1 != v2)
+func greaterThan(v1, v2) -> bool: return(v1 > v2)
+func lessThan(v1, v2) -> bool: return(v1 < v2)
+func gte(v1, v2) -> bool: return(v1 >= v2)
+func lte(v1, v2) -> bool: return(v1 <= v2)
+func notBool(b: bool) -> bool: return !b
 
-func divf(v1: float, v2: float) -> float:
-	return v1 / v2
-
-func mod(v1: int, v2: int) -> int:
-	return v1 % v2
-
-func pi() -> float:
-	return PI
-
-func randiXY(x: int, y: int) -> int:
-	return randi_range(x, y)
-
-func concat(...args: Array) -> String:
-	return "".join(args)
-
-func equals(v1, v2) -> bool:
-	return(v1 == v2)
-
-func greaterThan(v1, v2) -> bool:
-	return(v1 > v2)
-	
-func lessThan(v1, v2) -> bool:
-	return(v1 < v2)
-
-func gte(v1, v2) -> bool:
-	return(v1 >= v2)
-	
-func lte(v1, v2) -> bool:
-	return(v1 <= v2)
-
-func notEqual(v1, v2) -> bool: 
-	return(v1 != v2)
-
-func notBool(b: bool) -> bool:
-	return !b
-
-func andBool(b1: bool, b2: bool) -> bool:
-	return b1 && b2
-
+func andBool(b1: bool, b2: bool) -> bool: return b1 && b2
+func andSafe(arr: Array) -> bool: 
+	return await isNestedArg(arr[1]) if(await isNestedArg(arr[0]))else false
 func andSet(...args: Array) -> bool:
 	return args.all(func(element): return element if(element is bool)else false)
 
-func orBool(b1: bool, b2: bool) -> bool:
-	return b1 || b2
-
+func orBool(b1: bool, b2: bool) -> bool: return b1 || b2
+func orSafe(arr: Array) -> bool:
+	return true if(await isNestedArg(arr[0]))else await isNestedArg(arr[1])
 func orSet(...args: Array) -> bool:
 	return args.any(func(element): return element if(element is bool)else false)
 
@@ -481,21 +451,29 @@ func consoleCommand(command: String, ...args: Array):
 	args.push_front(command)
 	EventBus.callv("emit_signal", args)
 
-func dealDamage(amt: int, target := "", source := "") -> Array:
+func dealDamage(amt, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
-	return await dealCombinedDamage([amt, 0, source, 0, 0], "", target)
+	if(source is String): source = [source]
+	return await dealCombinedDamage([amt, 0, source, await isDamage(amt), false], "", target)
 
-func dealStagger(amt: int, target := "", source := "") -> Array:
+func dealStagger(amt, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
-	return await dealCombinedDamage([0, amt, source, 0, 0], "", target)
+	if(source is String): source = [source]
+	return await dealCombinedDamage([0, amt, source, false, await isDamage(amt)], "", target)
 
-func dealMixed(hdmg: int, sdmg: int, target := "", source := "") -> Array:
+func dealMixed(hdmg, sdmg, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
-	return await dealCombinedDamage([hdmg, sdmg, source, 0, 0], "", target)
+	if(source is String): source = [source]
+	return await dealCombinedDamage([hdmg, sdmg, source, 
+		await isDamage(hdmg), await isDamage(sdmg)], "", target)
 
+func isDamage(amt) -> bool:
+	return (int(amt) if (amt is int) else await getComplexData(amt)) < 0
+
+# dmgArr [dmgVal, stgVal, type, +/-, +/-]
 func dealCombinedDamage(dmgArr: Array, caster := "", target := "") -> Array:
 	var dataArr := [-1, -1, -1, -1, ""]
 	caster = getSelf(caster)
@@ -503,21 +481,29 @@ func dealCombinedDamage(dmgArr: Array, caster := "", target := "") -> Array:
 	if(target.is_empty()): return dataArr
 	if(!unitList.has(target)): return dataArr
 	var unitdata := getUnitData(target)
+	var damageTypes: Array = dmgArr[2]
+	
+	for type in ["Slash", "Blunt", "Pierce"]:
+		if(damageTypes.has(type)): applyResistance(target, type, dmgArr)
 	if(unitList.has(caster)): await readDieTag("ConfirmDamage", caster, {"dmgArr": dmgArr})
 	await readDieTag("ValidateDamage", target, {"dmgArr": dmgArr})
-	dmgArr[0] += dmgArr[3]
-	dmgArr[1] += dmgArr[4]
-	if(dmgArr.size() > 5): # Heal/Dmg Clamp
-		dmgArr[0] = clampDamage(dmgArr[0], dmgArr[5])
-		dmgArr[1] = clampDamage(dmgArr[1], dmgArr[6] if(dmgArr.size() > 6)else dmgArr[5])
+	printerr(dmgArr)
+	
+	var damage = await getDamage(dmgArr)
+	var stagger = await getStagger(dmgArr)
+	if(dmgArr.size() > 3): # Heal/Dmg Clamp
+		damage = clampDamage(damage, dmgArr[3])
+		stagger = clampDamage(stagger, dmgArr[4] if(dmgArr.size() > 4)else dmgArr[3])
+		
 	dataArr[0] = unitdata.safeGet("Attributes/CurrentHealth", -1)
 	dataArr[1] = unitdata.safeGet("Attributes/CurrentStagger", -1)
-	dataArr[2] = min(max(0, dataArr[0] - dmgArr[0]), unitdata.safeGet("Attributes/MaxHealth", -1))
-	dataArr[3] = min(max(0, dataArr[1] - dmgArr[1]), unitdata.safeGet("Attributes/MaxStagger", -1))
+	dataArr[2] = min(max(0, dataArr[0] - damage), unitdata.safeGet("Attributes/MaxHealth", -1))
+	dataArr[3] = min(max(0, dataArr[1] - stagger), unitdata.safeGet("Attributes/MaxStagger", -1))
 	dataArr[4] = dmgArr[2]
 	unitdata.dset("Attributes/CurrentHealth", dataArr[2])
 	unitdata.dset("Attributes/CurrentStagger", dataArr[3])
 	consoleCommand("dmgDisplay", target, dataArr)
+	
 	if(dataArr[0] > 0 && dataArr[2] == 0): await statusInflict("Killed", 1, target)
 	if(dataArr[1] > 0 && dataArr[3] == 0): await statusInflict("Staggered", 1, target)
 	if(unitList.has(caster)): await readDieTag("DamageTaken", target, {"dmgArr": dmgArr})
@@ -528,6 +514,47 @@ func dealCombinedDamage(dmgArr: Array, caster := "", target := "") -> Array:
 func clampDamage(dmg, flag: bool):
 	if(flag): return min(0, dmg)
 	else: return max(0, dmg)
+
+func getDmgArr(customArr := []) -> Array:
+	return customArr if(customArr.size() == 5)else getAnyVar("dmgArr", customArr)
+
+func getDmgArrComponent(index: int, customArr := []) -> Variant:
+	return getDmgArr(customArr)[index]
+
+func getDamage(customArr := []) -> int: return await getDmgArrGeneric(0, customArr)
+func getStagger(customArr := []) -> int: return await getDmgArrGeneric(1, customArr)
+
+func getDmgArrGeneric(index: int, customArr := []) -> int:
+	var damage = getDmgArrComponent(index, customArr)
+	if(damage is int): return damage
+	return await getComplexData(damage, 0)
+	
+func setDamageModif(modif: String, source: String, value, customArr := []):
+	setDmgArrModifGeneric(0, modif, source, value, customArr)
+func setStaggerModif(modif: String, source: String, value, customArr := []):
+	setDmgArrModifGeneric(1, modif, source, value, customArr)
+	
+func setDmgArrModifGeneric(index: int, modif: String, source: String, value, customArr := []):
+	var dmgArr: Array = getDmgArr(customArr)
+	var damage = dmgArr[index]
+	if(damage is int): dmgArr[index] = {"Base": damage}
+	setComplexData(dmgArr[index], modif, source, value)
+
+func eraseDamageModif(modif: String, source: String, customArr := []):
+	eraseDmgArrModifGeneric(0, modif, source, customArr)
+func eraseStaggerModif(modif: String, source: String, customArr := []):
+	eraseDmgArrModifGeneric(1, modif, source, customArr)
+
+func eraseDmgArrModifGeneric(index: int, modif: String, source: String, customArr := []):
+	var dmgArr: Array = getDmgArr(customArr)
+	var damage = dmgArr[index]
+	if(damage is int): return
+	if(eraseComplexData(damage, modif, source)):
+		dmgArr[index] = damage["Base"]
+
+
+
+
 
 func changeLight(amt := 0, target := "@Self") -> Array:
 	var dataArr := [-1, -1, -1]
@@ -591,6 +618,7 @@ func setStatus(status: String, amt := 1, target := "", nextScene := false, apply
 	var statusData = DataTree.new(targetData.dget(statusFlatPath, {}))
 	var statusFile = DataTree.new(fileTree.dget(statusPath, {}))
 	statusData.dset("File", statusPath)
+	statusData.dset("Type", statusFile.dget("Type", "Status"))
 	var stackName := "Stack" if(!nextScene) else "NextStack"
 	statusData.dset(stackName, amt)
 	
@@ -788,7 +816,7 @@ func sceneStart():
 		await readUnitTag("SceneStartPost", u)
 		await readUnitTag("StatusNextStack", u, {}, [{"statusNextStack": []}])
 	consoleExecute("", "readCommand", "*dsp")
-	addLog(urlStr(boldStr(colorStr("Start next turn?", "64ffff")), "*nt"))
+	nextTurnPrintout()
 
 func clearSaveDice():
 	for u in unitList:
@@ -821,7 +849,8 @@ func rollSpeed():
 func nextTurnPrintout():
 	if(diceList.is_empty() && saveList.is_empty()): 
 		addLog(urlStr(boldStr(colorStr("No Speed Dice. Start next scene?", "ff6480")), "*s"))
-	else: addLog(urlStr(boldStr(colorStr("Start next turn?", "64ffff")), "*nt"))
+	else: addLog(urlStr(boldStr(colorStr("Start next turn?", "64ffff")), "*nt") + 
+		" " + urlStr(boldStr(colorStr("[Display List]", "50cccc")), "*dsp"))
 
 
 
@@ -1471,14 +1500,13 @@ func executeClash(u1: String, u2: String, d1: DataTree, d2: DataTree) -> Array:
 	
 	if(canStore(atkDice) && defRoll[0] == 0): return [] # Unopposed Defense/Counter Recycle
 	if(isOffense(atkDice)): # Offense win
-		var res = await getResistance(defUnit, atkType)
 		var dmg := int(atkRoll[0])
 		if(dmgType(defDice) == "Block"): # Offense beats Block
 			dmg -= defRoll[0]
 		var stg := dmg
 		if(dmgType(defDice) == "Evade"): # Offense beats Evade
 			stg -= defRoll[0]
-		var dmgArr := [dmg, stg, atkType, res[0], res[1], dmg < 0, dmg < 0]
+		var dmgArr := [dmg, stg, [atkType], dmg < 0, dmg < 0]
 		await dealCombinedDamage(dmgArr, atkUnit, defUnit)
 		await readDieTag("Hit", atkUnit)
 		if(atkRoll[3]):
@@ -1487,14 +1515,14 @@ func executeClash(u1: String, u2: String, d1: DataTree, d2: DataTree) -> Array:
 
 	elif(atkType == "Block"): # Block win
 		var dmg := int(atkRoll[0] - defRoll[0])
-		var dmgArr := [0, dmg, atkType, 0, 0, dmg < 0, dmg < 0]
+		var dmgArr := [0, dmg, [atkType], dmg < 0, dmg < 0]
 		await dealCombinedDamage(dmgArr, atkUnit, defUnit)
 	
 	else:
 		if(isOffense(defDice)): # Evade evades Offense
 			await readDieTag("Evade", atkUnit)
 		else: # Evade beats Evade/Block
-			var dmgArr := [0, -atkRoll[0], atkType, 0, 0, true]
+			var dmgArr := [0, -atkRoll[0], [atkType], true, true]
 			await dealCombinedDamage(dmgArr, atkUnit, atkUnit)
 	
 	if(!d1Data.isEmpty()):
@@ -1667,6 +1695,12 @@ func dmgType(die: DataTree) -> String:
 func getDieType(die: DataTree) -> String:
 	return die.safeGet("Type", TYPE_STRING)
 
+func applyResistance(unit: String, type: String, customArr := []):
+	var dmgArr := getDmgArr(customArr)
+	var resArr := await getResistance(unit, type)
+	setDamageModif("+postModif", type + "Affinity", resArr[0], dmgArr)
+	setStaggerModif("+postModif", type + "Affinity", resArr[1], dmgArr)
+
 func getResistance(unit: String, type: String) -> Array[int]:
 	if(!unitList.has(unit)): return [0, 0]
 	var dmgPath = type + "Damage"
@@ -1687,7 +1721,7 @@ func setAttributeModif(unit: String, attribute: String, modif: String, source: S
 	if(!unitList.has(unit)): return
 	var unitData := unitList[unit].dataSet
 	unitData.complexInstantiate("Attributes/" + attribute)
-	await setComplexData(unitData.dget("Attributes/" + attribute, {}), modif, source, value)
+	setComplexData(unitData.dget("Attributes/" + attribute, {}), modif, source, value)
 
 func eraseAttributeModif(unit: String, attribute: String, modif: String, source: String):
 	unit = getSingleTarget(unit)
@@ -1750,7 +1784,7 @@ func eraseComplexData(indata, modif: String, source: String) -> bool:
 
 
 func createComplexModif(modif: String, appMethod: String, redMethod: String, base, priority := INT32_MAX):
-	if(getVar("*ComplexOp/" + modif) != null): print("COLLISION : Modif Name = ", modif)
+	if(getVar("*ComplexOp/" + modif) != null): printerr("COLLISION -> Modif Name = ", modif)
 	setVar("*ComplexOp/" + modif, {
 		"app": func(input, factor): return await callj(appMethod, [input, factor]),
 		"reduce": func(accum, elem): return await callj(redMethod, [accum, elem]),

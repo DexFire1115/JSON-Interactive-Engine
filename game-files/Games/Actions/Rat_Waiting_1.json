@@ -62,11 +62,10 @@
             "Base": 0,
             "ConfirmDamage": [
                 {
-                    "refCall": [
-                        "dmgArr",
-                        "set",
-                        1,
-                        0
+                    "setDamageModif": [
+                        "nullifyModif",
+                        "ClashWinReduce",
+                        true
                     ]
                 }
             ],

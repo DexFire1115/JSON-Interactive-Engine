@@ -19,7 +19,7 @@
                                             "rollAdv": [
                                                 5,
                                                 {
-                                                    "randiXY": [
+                                                    "randi_range": [
                                                         5,
                                                         500
                                                     ]

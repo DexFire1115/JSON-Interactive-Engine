@@ -13,20 +13,22 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
+                            "setDamageModif": [
+                                "+Modif",
+                                "Radiant_Back",
                                 {
                                     "sub": [
+                                        0,
                                         {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                0
+                                            "min": [
+                                                {
+                                                    "getDamage": [
+                                                        
+                                                    ]
+                                                },
+                                                3
                                             ]
-                                        },
-                                        3
+                                        }
                                     ]
                                 }
                             ]

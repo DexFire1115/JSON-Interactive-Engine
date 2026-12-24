@@ -49,6 +49,24 @@
             ]
         },
         {
+            "createComplexModif": [
+                "nullifyModif",
+                "nullMult",
+                "orBool",
+                false,
+                5000
+            ]
+        },
+        {
+            "createComplexModif": [
+                "fixedModif",
+                "lastReduce",
+                "lastReduce",
+                null,
+                10000
+            ]
+        },
+        {
             "playSound": [
                 "SFX_Siren.wav"
             ]

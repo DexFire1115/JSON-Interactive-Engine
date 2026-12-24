@@ -38,26 +38,14 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                0,
+                            "setDamageModif": [
+                                "+Modif",
+                                "Blisters",
                                 {
-                                    "add": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                0
-                                            ]
-                                        },
-                                        {
-                                            "getStatus": [
-                                                "Bleed",
-                                                0,
-                                                "@Self"
-                                            ]
-                                        }
+                                    "getStatus": [
+                                        "Bleed",
+                                        0,
+                                        "@Self"
                                     ]
                                 }
                             ]

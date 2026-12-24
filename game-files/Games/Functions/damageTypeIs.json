@@ -6,14 +6,9 @@
     ],
     "Sequence": [
         {
-            "equals": [
-                {
-                    "refCall": [
-                        "dmgArr",
-                        "get",
-                        2
-                    ]
-                },
+            "refCall": [
+                "dmgArr",
+                "has",
                 {
                     "getVar": [
                         "testType"

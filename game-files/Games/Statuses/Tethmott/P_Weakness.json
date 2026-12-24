@@ -47,7 +47,7 @@
             {
                 "ifelse": [
                     {
-                        "notEqual": [
+                        "notEquals": [
                             {
                                 "setUnitDataElem": [
                                     "@Self",

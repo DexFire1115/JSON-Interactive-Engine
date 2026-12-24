@@ -36,7 +36,10 @@
                         ]
                     },
                     "@Self",
-                    "SinkingDeluge"
+                    [
+                        "Sinking",
+                        "SinkingDeluge"
+                    ]
                 ]
             },
             {
@@ -46,7 +49,7 @@
                 ]
             }
         ],
-        "ValidateDamage": [
+        "DamageTaken": [
             {
                 "setVar": [
                     "excess",
@@ -112,7 +115,10 @@
                         ]
                     },
                     "@Self",
-                    "SinkingDeluge"
+                    [
+                        "Sinking",
+                        "SinkingDeluge"
+                    ]
                 ]
             }
         ]

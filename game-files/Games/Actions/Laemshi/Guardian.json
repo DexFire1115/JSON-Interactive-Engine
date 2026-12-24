@@ -74,10 +74,8 @@
                             ]
                         },
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "get",
-                                1
+                            "getStagger": [
+                                
                             ]
                         }
                     ]

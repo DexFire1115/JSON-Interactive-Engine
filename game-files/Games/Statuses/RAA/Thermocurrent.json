@@ -130,22 +130,10 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
-                                {
-                                    "sub": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                1
-                                            ]
-                                        },
-                                        1
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "+Modif",
+                                "Thermocurrent",
+                                -1
                             ]
                         }
                     ]
@@ -167,22 +155,10 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
-                                {
-                                    "add": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                1
-                                            ]
-                                        },
-                                        1
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "+Modif",
+                                "Thermocurrent",
+                                1
                             ]
                         }
                     ]
@@ -204,22 +180,10 @@
                     },
                     [
                         {
-                            "refCall": [
-                                "dmgArr",
-                                "set",
-                                1,
-                                {
-                                    "sub": [
-                                        {
-                                            "refCall": [
-                                                "dmgArr",
-                                                "get",
-                                                1
-                                            ]
-                                        },
-                                        1
-                                    ]
-                                }
+                            "setDamageModif": [
+                                "+Modif",
+                                "Thermocurrent",
+                                -1
                             ]
                         }
                     ]

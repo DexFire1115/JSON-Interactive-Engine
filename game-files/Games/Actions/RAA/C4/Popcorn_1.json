@@ -175,19 +175,17 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
-                                    -999
+                                "setDamageModif": [
+                                    "nullifyModif",
+                                    "DieIgnorePrompt",
+                                    true
                                 ]
                             },
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    1,
-                                    -999
+                                "setStaggerModif": [
+                                    "nullifyModif",
+                                    "DieIgnorePrompt",
+                                    true
                                 ]
                             }
                         ]
@@ -287,19 +285,12 @@
                         },
                         [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "set",
-                                    0,
+                                "setDamageModif": [
+                                    "+Modif",
+                                    "dmgDown",
                                     {
                                         "sub": [
-                                            {
-                                                "refCall": [
-                                                    "dmgArr",
-                                                    "get",
-                                                    0
-                                                ]
-                                            },
+                                            0,
                                             {
                                                 "mult": [
                                                     {

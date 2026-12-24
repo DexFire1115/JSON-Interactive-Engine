@@ -65,36 +65,32 @@
                                 },
                                 [
                                     {
-                                        "refCall": [
-                                            "dmgArr",
-                                            "set",
-                                            0,
+                                        "setDamageModif": [
+                                            "fixedModif",
+                                            "Rat_Pest",
                                             0
                                         ]
                                     },
                                     {
-                                        "refCall": [
-                                            "dmgArr",
-                                            "set",
-                                            1,
+                                        "setStaggerModif": [
+                                            "fixedModif",
+                                            "Rat_Pest",
                                             0
                                         ]
                                     }
                                 ],
                                 [
                                     {
-                                        "refCall": [
-                                            "dmgArr",
-                                            "set",
-                                            0,
+                                        "setDamageModif": [
+                                            "fixedModif",
+                                            "Rat_Pest",
                                             1
                                         ]
                                     },
                                     {
-                                        "refCall": [
-                                            "dmgArr",
-                                            "set",
-                                            1,
+                                        "setStaggerModif": [
+                                            "fixedModif",
+                                            "Rat_Pest",
                                             1
                                         ]
                                     }
