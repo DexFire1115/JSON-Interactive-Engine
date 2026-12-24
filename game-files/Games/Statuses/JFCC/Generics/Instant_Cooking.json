@@ -1,0 +1,23 @@
+{
+    "Name": "Open Wound",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "OnKill": [
+            {
+                "dealDamage": [
+                    -20,
+                    "@Self"
+                ]
+            },
+            {
+                "changeLight": [
+                    1
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "When this unit defeats an enemy, it regains 20 [b][color=ff6464]Health[/color][/b] and 1 [b][color=ffeecc]Light[/color][/b]."
+    ]
+}

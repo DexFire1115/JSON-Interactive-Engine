@@ -1,0 +1,41 @@
+{
+    "Name": "Hot n' Ready by the Heat of Battle",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "SceneStart": [
+            {
+                "dealDamage": [
+                    {
+                        "sub": [
+                            0,
+                            {
+                                "getAttribute": [
+                                    "@Self",
+                                    "CurrentHealth"
+                                ]
+                            }
+                        ]
+                    },
+                    "@Self"
+                ]
+            }
+        ],
+        "DamageTaken": [
+            {
+                "statusInflict": [
+                    "Butcher/MealPrep",
+                    {
+                        "refCall": [
+                            "dmgArr",
+                            "get",
+                            0
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

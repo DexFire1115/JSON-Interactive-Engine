@@ -1,0 +1,41 @@
+{
+    "Name": "Radiant Alloy Backplate",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ValidateDamage": [
+            {
+                "ifelse": [
+                    {
+                        "damageTypeIs": [
+                            "Burn"
+                        ]
+                    },
+                    [
+                        {
+                            "refCall": [
+                                "dmgArr",
+                                "set",
+                                0,
+                                {
+                                    "sub": [
+                                        {
+                                            "refCall": [
+                                                "dmgArr",
+                                                "get",
+                                                0
+                                            ]
+                                        },
+                                        3
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

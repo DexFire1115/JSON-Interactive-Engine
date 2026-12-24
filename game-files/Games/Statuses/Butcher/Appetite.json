@@ -1,0 +1,82 @@
+{
+    "Name": "Appetite",
+    "Color": "#ff3250",
+    "MinStack": 0,
+    "MaxStack": 20,
+    "Persistent": true,
+    "Conditions": {
+        "SceneStartPost": [
+            {
+                "ifelse": [
+                    {
+                        "gte": [
+                            {
+                                "getStatus": [
+                                    "Butcher/Appetite",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            20
+                        ]
+                    },
+                    [
+                        {
+                            "addLog": [
+                                "[b]Must use \"MAIN COURSE PLEASE\"[/b]"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "Hit": [
+            {
+                "ifelse": [
+                    {
+                        "notBool": [
+                            {
+                                "hasStatus": [
+                                    "Bleed"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        "return"
+                    ]
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Bleed",
+                    -1
+                ]
+            },
+            {
+                "dealDamage": [
+                    -2,
+                    "@Self"
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Butcher/Appetite",
+                    2,
+                    "@Self"
+                ]
+            }
+        ],
+        "ClashLose": [
+            {
+                "statusInflict": [
+                    "Butcher/Appetite",
+                    1,
+                    "@Self"
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

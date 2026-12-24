@@ -18,9 +18,72 @@
         },
         {
             "setVar": [
+                "limit",
+                {
+                    "min": [
+                        {
+                            "getVar": [
+                                "Points",
+                                0
+                            ]
+                        },
+                        {
+                            "getAttribute": [
+                                "@Self",
+                                "EmotionPoints"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "setVar": [
+                "choiceArr",
+                {
+                    "range": [
+                        {
+                            "min": [
+                                {
+                                    "add": [
+                                        {
+                                            "getVar": [
+                                                "limit",
+                                                0
+                                            ]
+                                        },
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ifelse": [
+                {
+                    "lte": [
+                        {
+                            "refCall": [
+                                "choiceArr",
+                                "size"
+                            ]
+                        },
+                        1
+                    ]
+                },
+                [
+                    "return"
+                ]
+            ]
+        },
+        {
+            "setVar": [
                 "amt",
                 {
-                    "queryInt": [
+                    "selfQueryIntSelectable": [
                         {
                             "concat": [
                                 "[b]Plummy Tune: Spend 0~",
@@ -34,41 +97,47 @@
                                         }
                                     ]
                                 },
-                                " [color=aa64ff]Emotion Points[/color].[/b]"
+                                " [color=aa64ff]Emotion Points[/color].[/b]",
                             ]
                         },
                         {
-                            "range": [
+                            "getVar": [
+                                "choiceArr"
+                            ]
+                        },
+                        {
+                            "refCall": [
+                                "choiceArr",
+                                "map",
                                 {
-                                    "min": [
-                                        {
-                                            "add": [
-                                                {
-                                                    "objCall": [
-                                                        {
-                                                            "getUnitData": [
-                                                                "@Self"
-                                                            ]
-                                                        },
-                                                        "dget",
-                                                        "Attributes/EmotionPoints",
-                                                        0
-                                                    ]
-                                                },
-                                                1
-                                            ]
-                                        },
-                                        {
-                                            "add": [
-                                                {
-                                                    "getVar": [
-                                                        "Points",
-                                                        0
-                                                    ]
-                                                },
-                                                1
-                                            ]
-                                        }
+                                    "lambda": [
+                                        "addColor",
+                                        [
+                                            {
+                                                "concat": [
+                                                    "[b][color=",
+                                                    {
+                                                        "varCall": [
+                                                            ["aaaaaa", "9650cc", "aa64ff", "cc80ff", "ddccff"],
+                                                            "get",
+                                                            {
+                                                                "getVar": [
+                                                                    "x"
+                                                                ]
+                                                            }
+                                                        ]
+                                                    },
+                                                    "]",
+                                                    {
+                                                        "getVar": [
+                                                            "x"
+                                                        ]
+                                                    },
+                                                    "[/color][/b]"
+                                                ]
+                                            }
+                                        ],
+                                        "x"
                                     ]
                                 }
                             ]

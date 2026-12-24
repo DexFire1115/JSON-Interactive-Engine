@@ -17,11 +17,7 @@
                             "concat": [
                                 {
                                     "getIDTag": [
-                                        {
-                                            "getSelf": [
-                                                
-                                            ]
-                                        }
+                                        "@Self"
                                     ]
                                 },
                                 " ",

@@ -1,0 +1,28 @@
+{
+    "Name": "Cavernous Wailing",
+    "Cost": 2,
+    "AttackWeight": 5,
+    "PreText": [
+        "[i]Can only be used once per scene.[/i]"
+    ],
+    "Dice": [
+        {
+            "Type": "BluntOffense",
+            "Dice": 6,
+            "Base": 1,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Sinking",
+                        3
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 3 [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

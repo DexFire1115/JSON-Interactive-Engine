@@ -1,0 +1,33 @@
+{
+    "Args": [
+        "passivesArr"
+    ],
+    "Defaults": [
+        []
+    ],
+    "Sequence": [
+        {
+            "loop": [
+                {
+                    "getVar": [
+                        "passivesArr"
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            {
+                                "getVar": [
+                                    "S"
+                                ]
+                            },
+                            1,
+                            "@Self"
+                        ]
+                    }
+                ],
+                "S"
+            ]
+        }
+    ]
+}

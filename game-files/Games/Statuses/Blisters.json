@@ -1,0 +1,82 @@
+{
+    "Name": "Blisters",
+    "Color": "#cc3250",
+    "MaxStack": 3,
+    "Conditions": {
+        "ValidateDamage": [
+            {
+                "ifelse": [
+                    {
+                        "damageTypeIs": [
+                            "Bleed"
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Burn",
+                                1,
+                                "@Self"
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Blisters",
+                                -1,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "damageTypeIs": [
+                            "Burn"
+                        ]
+                    },
+                    [
+                        {
+                            "refCall": [
+                                "dmgArr",
+                                "set",
+                                0,
+                                {
+                                    "add": [
+                                        {
+                                            "refCall": [
+                                                "dmgArr",
+                                                "get",
+                                                0
+                                            ]
+                                        },
+                                        {
+                                            "getStatus": [
+                                                "Bleed",
+                                                0,
+                                                "@Self"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Blisters",
+                                -2,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Max Stack: 3.",
+        "When taking [b][color=ff6464]Damage[/color][/b] from [b][color=cc5064]Bleed[/color][/b], gain 1 [b][color=cc6450]Burn[/color][/b] and reduce this stack by 1.",
+        "When taking [b][color=ff6464]Damage[/color][/b] from [b][color=cc6450]Burn[/color][/b], increase by [b][color=cc5064]Bleed[/color][/b] stack, then reduce this stack by 2.",
+    ]
+}

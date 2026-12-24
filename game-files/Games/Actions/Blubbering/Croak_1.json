@@ -1,0 +1,59 @@
+{
+    "Name": "Croak",
+    "Cost": 2,
+    "PreText": [
+        "[i]Cannot actively target enemies.[/i]"
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 8,
+            "Base": 0,
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Sinking",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 1 [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        },
+        {
+            "Type": "Block",
+            "Dice": 8,
+            "Base": 0,
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Sinking",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 1 [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        },
+        {
+            "Type": "Block",
+            "Dice": 8,
+            "Base": 0,
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Sinking",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 1 [b][color=5064cc]Sinking[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

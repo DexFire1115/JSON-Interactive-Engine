@@ -15,11 +15,11 @@
         "SpeedDiceBase": 1,
         "SpeedDiceAmt": 1,
         "EmotionPoints": 4,
-        "SlashDamage": -1,
+        "SlashDamage": -2,
         "PierceDamage": -1,
         "BluntDamage": 0,
         "SlashStagger": 0,
-        "PierceStagger": 0,
+        "PierceStagger": 2,
         "BluntStagger": 1,
     },
     "Vars": {
@@ -29,18 +29,32 @@
     "Conditions": {
     },
     "Actions": [
-        "Eldric/Slash_1",
-        "Eldric/Slowing_1",
-        "Eldric/Maim_1",
-        "Eldric/Swift_1",
+        "Eldric/Bloody_1",
+        "Eldric/Pressurization_1",
+        "Eldric/Burning_1",
+        "Eldric/Heat_1",
         "Boiler_Hellish",
-        "Eldric/Feral_1",
+        "Eldric/Pressurized_1",
         "Bandage"
     ],
     "Initialize": [
         {
             "statusInflict": [
-                "Eldric_Critical",
+                "Battle_Abilities/Critical_Infliction",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Boiler_Blistering",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Radiant_Back",
                 1,
                 "@Self"
             ]

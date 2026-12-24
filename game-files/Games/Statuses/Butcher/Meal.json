@@ -1,0 +1,200 @@
+{
+    "Name": "A Meal Going to Waste!?",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "SceneStart": [
+            {
+                "loop": [
+                    {
+                        "getAlliesArr": [
+                        ]
+                    },
+                    [
+                        {
+                            "ifelse": [
+                                {
+                                    "equals": [
+                                        {
+                                            "getVar": [
+                                                "U"
+                                            ]
+                                        },
+                                        {
+                                            "getVar": [
+                                                "Self"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                [
+                                    "continue"
+                                ]
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Fragile",
+                                1,
+                                {
+                                    "getVar": [
+                                        "U"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "U"
+                ]
+            }
+        ],
+        "Applied-Butcher_Meal": [
+            {
+                "setVar": [
+                    "*Butcher_Tag",
+                    {
+                        "getSelf": [
+                        ]
+                    }
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Statuses/Butcher_Meal/Tracker",
+                    []
+                ]
+            }
+        ],
+        "Butcher_Death": [
+            {
+                "ifelse": [
+                    {
+                        "orBool": [
+                            {
+                                "notBool": [
+                                    {
+                                        "andBool": [
+                                            {
+                                                "hasStatus": [
+                                                    "Killed"
+                                                ]
+                                            },
+                                            {
+                                                "equals": [
+                                                    {
+                                                        "getUnitDataElem": [
+                                                            "",
+                                                            "Type",
+                                                            ""
+                                                        ]
+                                                    },
+                                                    "Human"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "varCall": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Statuses/Butcher_Meal/Tracker",
+                                            []
+                                        ]
+                                    },
+                                    "has",
+                                    {
+                                        "getSingleTarget": [
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        "return"
+                    ]
+                ]
+            },
+            {
+                "varCall": [
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            "Statuses/Butcher_Meal/Tracker",
+                            []
+                        ]
+                    },
+                    "append",
+                    {
+                        "getSingleTarget": [
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "allies",
+                    {
+                        "ifelse": [
+                            {
+                                "varCall": [
+                                    {
+                                        "getSelf": [
+                                            
+                                        ]
+                                    },
+                                    "contains",
+                                    "A"
+                                ]
+                            },
+                            [
+                                "A"
+                            ],
+                            [
+                                "E"
+                            ]
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "newID",
+                    {
+                        "generateUniqueUID": [
+                            {
+                                "getVar": [
+                                    "allies",
+                                    ""
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addUnit": [
+                    {
+                        "getVar": [
+                            "newID",
+                            ""
+                        ]
+                    },
+                    {
+                        "propCall": [
+                            "fileTree",
+                            "dget",
+                            "Units/ButcherMeal"
+                        ]
+                    }
+                ]
+            },
+        ]
+    },
+    "Text": [
+    ]
+}

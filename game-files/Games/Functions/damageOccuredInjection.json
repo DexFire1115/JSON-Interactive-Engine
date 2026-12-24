@@ -18,6 +18,22 @@
                     ]
                 }
             ]
+        },
+        {
+            "readUnitTag": [
+                "Butcher_Death",
+                {
+                    "getVar": [
+                        "*Butcher_Tag",
+                        ""
+                    ]
+                },
+                {
+                    "getVar": [
+                        "argSet"
+                    ]
+                }
+            ]
         }
     ]
 }

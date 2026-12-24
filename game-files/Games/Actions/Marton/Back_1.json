@@ -25,15 +25,17 @@
             "Type": "BluntOffense",
             "Dice": 6,
             "Base": 0,
-            "Hit": [
+            "ClashLose": [
                 {
-                    "Modules/PlummyTune": [
-                        2
+                    "setVar": [
+                        "Comeback",
+                        2,
+                        "@Action"
                     ]
                 }
             ],
             "Text": [
-                "[b][color=64ff64][lb]Hit][/color][/b] You may spend up to 2 [b][color=aa64ff]Emotion Points[/color][/b] to inflict that much [b][color=cccc50]Tremor[/color][/b] on all foes. If there's only 1 foe, inflict an additional [b][color=cccc50]Tremor[/color][/b] as long as at least 1 point was spent this way."
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Boost the [b][color=ffffff]Power[/color][/b] of the final Die by 2."
             ]
         },
         {
@@ -44,10 +46,30 @@
                 {
                     "Modules/Heroic": [
                     ]
+                },
+                {
+                    "changePower": [
+                        {
+                            "getVar": [
+                                "Comeback",
+                                0,
+                                "@Action"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "ClashWin": [
+                {
+                    "statusInflict": [
+                        "Tremor",
+                        1
+                    ]
                 }
             ],
             "Text": [
                 "[b][color=64ffff][lb]Check][/color][/b] [b][color=ffffff]Power[/color][/b] +2 if this skill intercepted the opposing attack.",
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Inflict 1 [b][color=cccc50]Tremor[/color][/b]."
             ]
         }
     ],

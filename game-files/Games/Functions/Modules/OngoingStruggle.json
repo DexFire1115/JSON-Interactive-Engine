@@ -1,0 +1,38 @@
+{
+    "Args": [
+        "Cost"
+    ],
+    "Defaults": [
+        0
+    ],
+    "Sequence": [
+        {
+            "changePower": [
+                {
+                    "min": [
+                        {
+                            "sub": [
+                                {
+                                    "get": [
+                                        "scene"
+                                    ]
+                                },
+                                1
+                            ]
+                        },
+                        {
+                            "add": [
+                                {
+                                    "getVar": [
+                                        "Cost"
+                                    ]
+                                },
+                                2
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

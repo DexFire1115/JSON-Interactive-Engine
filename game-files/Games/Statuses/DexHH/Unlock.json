@@ -1,0 +1,9 @@
+{
+    "Name": "Unlock",
+    "Color": "#cceeff",
+    "MaxStack": 4,
+    "Conditions": {},
+    "Text": [
+        "Max Stack: 4"
+    ]
+}

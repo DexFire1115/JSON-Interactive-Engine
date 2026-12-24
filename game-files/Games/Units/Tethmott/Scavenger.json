@@ -1,0 +1,54 @@
+{
+    "Name": "Tethmott Scavenger",
+    "Color": "#aa8050",
+    "Type": "Human",
+    "Class": "Canard",
+    "Attributes": {
+        "CurrentHealth": 40,
+        "MaxHealth": 40,
+        "CurrentStagger": 20,
+        "MaxStagger": 20,
+        "CurrentLight": 4,
+        "MaxLight": 4,
+        "LightRegen": 1,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": -1,
+        "PierceDamage": 0,
+        "BluntDamage": 0,
+        "SlashStagger": -1,
+        "PierceStagger": 0,
+        "BluntStagger": 0,
+    },
+    "Vars": {
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Tethmott/Scavenger/Rev_1",
+        "Tethmott/Scavenger/Light_1",
+        "Tethmott/Scavenger/Saw_1",
+        "Tethmott/Scavenger/Tension_1",
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Tethmott/Scavenger/Passive",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tethmott/Fuel",
+                10,
+                "@Self"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "Name": "Fuel",
+    "Color": "#aa6450",
+    "MinStack": 0,
+    "Persistent": true,
+    "Conditions": {
+    },
+    "Text": [
+        "Does nothing on its own. Holds a number of stacks, which are expended by certain actions.",
+        "At zero stacks, this status is not removed."
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    "Name": "Passive",
+    "Cost": 0,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "Evade",
+            "Dice": 6,
+            "Base": 4,
+            "Check": [
+                {
+                    "changePower": [
+                        {
+                            "sub": [
+                                0,
+                                {
+                                    "forEvery": [
+                                        {
+                                            "add": [
+                                                {
+                                                    "getStatus": [
+                                                        "Butcher/MealPrep",
+                                                        0
+                                                    ]
+                                                },
+                                                {
+                                                    "getStatus": [
+                                                        "Butcher/MealPrep",
+                                                        0,
+                                                        "@Self"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        2,
+                                        0,
+                                        8
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=646ffff][lb]Check][/color][/b] For every 3 [b][color=ff5032]Meal Prep[/color][/b] on self and target, -1 [b][color=ffffff]Power[/color][/b] (Max: -5)."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

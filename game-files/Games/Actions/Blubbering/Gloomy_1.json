@@ -1,0 +1,33 @@
+{
+    "Name": "Gloomy Slap",
+    "Cost": 0,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "BluntOffense",
+            "Dice": 8,
+            "Base": 0,
+            "ClashWin": [
+                {
+                    "dealStagger": [
+                        5
+                    ]
+                }
+            ],
+            "ClashLose": [
+                {
+                    "dealStagger": [
+                        -5
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Deal 5 [b][color=ffff64]Stagger[/color][/b].",
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Target regains 5 [b][color=ffff64]Stagger Resist[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

@@ -9,19 +9,19 @@
         "Limit": 0,
         "Count": 0,
         "LimitArr": [
-            5,
             4,
-            3,
+            0,
+            0,
             0
         ],
         "UnitsArr": [
             [
-                "VileiColparino",
-                "Laemshi",
-                "Claws"
-            ],
-            [
-                "DriftingFox/Core"
+                "JFCC/Generics/Low_End_Workshop_Rep",
+                "JFCC/Generics/Low_End_Workshop_Fixer",
+                "JFCC/Generics/Low_End_Workshop_Fixer",
+                "JFCC/Generics/Low_End_Workshop_Fixer",
+                "JFCC/Generics/Low_End_Workshop_Fixer",
+                "JFCC/Generics/Low_End_Workshop_Fixer"
             ],
             [
                 "WaywardBeacon"

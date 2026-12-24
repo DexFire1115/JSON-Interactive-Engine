@@ -371,6 +371,9 @@ func gte(v1, v2) -> bool:
 func lte(v1, v2) -> bool:
 	return(v1 <= v2)
 
+func notEqual(v1, v2) -> bool: 
+	return(v1 != v2)
+
 func notBool(b: bool) -> bool:
 	return !b
 
@@ -563,9 +566,9 @@ func setStatus(status: String, amt := 1, target := "", nextScene := false, apply
 	var targetData := getUnitData(target)
 	if(targetData == null): return
 	caster = getSelf(caster)
+	var oldVal = getStatus(status, 0, target, nextScene)
+	var statusArr = [status, amt - oldVal, oldVal]
 	if(nextScene == false && apply == true):
-		var oldVal = getStatus(status, 0, target, nextScene)
-		var statusArr = [status, amt - oldVal, oldVal]
 		if(unitList.has(caster)):
 			await readDieTag("ConfirmStatus", caster,
 				{"statusArr": statusArr, "Target": target})
@@ -604,12 +607,14 @@ func setStatus(status: String, amt := 1, target := "", nextScene := false, apply
 	
 	await readUnitTag("StatusClamp", target, {}, [{"clampStatus": [statusData]}])
 	if(apply):
-		await readUnitTag("Applied", target, {"Source": caster})
-		await readUnitTag("Applied-" + flatStatus, target, {"Source": caster})
+		await readUnitTag("Applied", target, {"statusArr": statusArr, "Source": caster})
+		await readUnitTag("Applied-" + flatStatus, target, {"statusArr": statusArr, "Source": caster})
 		if(unitList.has(caster)):
-			await readDieTag("Caused", caster, {"Target": target})
-			await readDieTag("Caused-" + flatStatus, caster, {"Target": target})
-	if(statusData.dget("Stack", 0) < statusFile.dget("MinStack", 1) && statusData.dget("NextStack", 0) <= 0):
+			await readDieTag("Caused", caster, {"statusArr": statusArr, "Target": target})
+			await readDieTag("Caused-" + flatStatus, caster, {"statusArr": statusArr, "Target": target})
+	if(statusData.dget("Stack", 0) < statusFile.dget("MinStack", 1) && 
+		statusData.dget("NextStack", 0) <= 0 &&
+		(!statusData.dget("Presistent", false))):
 		removeStatus(status, target)
 
 func removeStatus(status: String, target := ""):
@@ -1503,7 +1508,6 @@ func executeClash(u1: String, u2: String, d1: DataTree, d2: DataTree) -> Array:
 	
 	d1Data.dset("Recycle", recycleDieCheck(d1Data, d2Data, d1Result))
 	d2Data.dset("Recycle", recycleDieCheck(d2Data, d1Data, d2Result))
-	
 	return [d1Result, d2Result, d1Data.dget("Recycle", 0), d2Data.dget("Recycle", 0)]
 
 func readUnitTag(tag: String, unit: String, metadata := {}, defaultSeq := [], propDown := false):
@@ -1755,6 +1759,7 @@ func createComplexModif(modif: String, appMethod: String, redMethod: String, bas
 	})
 
 func getIDTag(unit: String) -> String:
+	unit = getSingleTarget(unit)
 	if(!unitList.has(unit)): return ""
 	var unitData := unitList[unit].dataSet
 	var unitColor = unitData.dget("Color","")

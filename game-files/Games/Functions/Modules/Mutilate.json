@@ -1,0 +1,32 @@
+{
+    "Args": [
+        "Cost"
+    ],
+    "Defaults": [
+        0
+    ],
+    "Sequence": [
+        {
+            "statusInflict": [
+                "Bleed",
+                {
+                    "getVar": [
+                        "Cost"
+                    ]
+                }
+            ]
+        },
+        {
+            "statusInflict": [
+                "Fragile",
+                1
+            ]
+        },
+        {
+            "statusInflict": [
+                "Bind",
+                1
+            ]
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+{
+    "Name": "A Quick Cut",
+    "Cost": 0,
+    "OnUse": [
+        {
+            "ifelse": [
+                {
+                    "lte": [
+                        {
+                            "getStatus": [
+                                "Butcher/MealPrep",
+                                0,
+                                "@Self"
+                            ]
+                        },
+                        5
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            "Butcher/MealPrep",
+                            1,
+                            "@Self"
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] If at 5- [b][color=ff5032]Meal Prep[/color][/b], gain 1 [b][color=ff5032]Meal Prep[/color][/b]."
+    ],
+    "Dice": [
+        {
+            "Type": "Evade",
+            "Dice": 6,
+            "Base": 0,
+            "Evade": [
+                {
+                    "statusInflict": [
+                        "Butcher/Appetite",
+                        1,
+                        "@Self"
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=6464ff][lb]On Evade][/color][/b] Gain 1 [b][color=ff3250]Appetite[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Bleed",
+                        1
+                    ]
+                },
+                {
+                    "statusInflict": [
+                        "Butcher/MealPrep",
+                        3
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 1 [b][color=cc5064]Bleed[/color][/b]. Inflict 1 [b][color=ff5032]Meal Prep[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

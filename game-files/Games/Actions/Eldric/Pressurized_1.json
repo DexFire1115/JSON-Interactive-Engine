@@ -1,0 +1,91 @@
+{
+    "Name": "Pressurized Flames",
+    "Cost": 3,
+    "Emotion": 6,
+    "OnUse": [
+        {
+            "statusInflict": [
+                "Burn",
+                5,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "BlazeSelf",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 5 [b][color=cc6450]Burn[/color][/b], then trigger [b][color=ff6450]Blaze[/color][/b] on self, spreading [b][color=cc6450]Burn[/color][/b] to enemies instead of allies."
+    ],
+    "Dice": [
+        {
+            "Type": "SlashOffense",
+            "Dice": 8,
+            "Base": 1,
+            "Hit": [
+                {
+                    "Modules/Mutilate": [
+                        4
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 4 [b][color=cc5064]Bleed[/color][/b], 1 [b][color=8050cc]Fragile[/color][/b], and 1 [b][color=ffaa64]Bind[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Check": [
+                {
+                    "Modules/BurnExploit": [
+                        4
+                    ]
+                }
+            ],
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Blaze"
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ffff][lb]Check][/color][/b] [b][color=ffffff]Power[/color][/b] +5 if target has 6+ [b][color=cc6450]Burn[/color][/b].",
+                "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=ff5064]Blaze[/color][/b] on the target."
+            ]
+        },
+        {
+            "Type": "PierceOffense",
+            "Dice": 6,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Burn",
+                        5
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 5 [b][color=cc6450]Burn[/color][/b]."
+            ]
+        }
+    ],
+    "AfterUse": [
+        {
+            "statusInflict": [
+                "Eldric_Pressurized_Inflictor",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

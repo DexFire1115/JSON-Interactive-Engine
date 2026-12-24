@@ -1,0 +1,156 @@
+{
+    "Args": [
+        "query",
+        "choices",
+        "choiceDisplays",
+        "default",
+        "isVertical"
+    ],
+    "Defaults": [
+        [],
+        [],
+        -1,
+        false
+    ],
+    "Sequence": [
+        {
+            "addLog": [
+                {
+                    "concat": [
+                        {
+                            "getIDTag": [
+                                "@Self"
+                            ]
+                        },
+                        " ",
+                        {
+                            "getVar": [
+                                "query",
+                                ""
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "isVertical"
+                    ]
+                },
+                [
+                    
+                ],
+                [
+                    {
+                        "setVar": [
+                            "text",
+                            ""
+                        ]
+                    },
+                    {
+                        "loop": [
+                            {
+                                "range": [
+                                    {
+                                        "min": [
+                                            {
+                                                "refCall": [
+                                                    "choices",
+                                                    "size"
+                                                ]
+                                            },
+                                            {
+                                                "refCall": [
+                                                    "choiceDisplays",
+                                                    "size"
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            [
+                                {
+                                    "setVar": [
+                                        "text",
+                                        {
+                                            "concat": [
+                                                {
+                                                    "getVar": [
+                                                        "text"
+                                                    ]
+                                                },
+                                                "  ",
+                                                {
+                                                    "urlStr": [
+                                                        {
+                                                            "refCall": [
+                                                                "choiceDisplays",
+                                                                "get",
+                                                                {
+                                                                    "getVar": [
+                                                                        "i"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        },
+                                                        {
+                                                            "type_convert": [
+                                                                {
+                                                                    "refCall": [
+                                                                        "choices",
+                                                                        "get",
+                                                                        {
+                                                                            "getVar": [
+                                                                                "i"
+                                                                            ]
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                4
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ],
+                            "i"
+                        ]
+                    },
+                    {
+                        "addLog": [
+                            {
+                                "getVar": [
+                                    "text"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            ]
+        },
+        {
+            "queryInt": [
+                "",
+                {
+                    "getVar": [
+                        "choices",
+                        []
+                    ]
+                },
+                {
+                    "getVar": [
+                        "default",
+                        []
+                    ]
+                }
+            ]
+        }
+    ]
+}

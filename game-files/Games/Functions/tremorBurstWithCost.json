@@ -1,0 +1,43 @@
+{
+    "Args": [
+        "Reduction",
+        "StatTarget"
+    ],
+    "Defaults": [
+        0,
+        ""
+    ],
+    "Sequence": [
+        {
+            "statusInflict": [
+                "TremorBurst",
+                1,
+                {
+                    "getVar": [
+                        "StatTarget"
+                    ]
+                }
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tremor",
+                {
+                    "sub": [
+                        0,
+                        {
+                            "getVar": [
+                                "Reduction"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "getVar": [
+                        "StatTarget"
+                    ]
+                }
+            ]
+        }
+    ]
+}

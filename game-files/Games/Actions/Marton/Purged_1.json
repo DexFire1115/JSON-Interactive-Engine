@@ -40,7 +40,7 @@
                 {
                     "statusInflict": [
                         "Tremor",
-                        4
+                        5
                     ]
                 }
             ],
@@ -58,7 +58,7 @@
                 }
             ],
             "Text": [
-                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 4 [b][color=cccc50]Tremor[/color][/b].",
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 5 [b][color=cccc50]Tremor[/color][/b].",
                 "[b][color=64ff64][lb]Hit][/color][/b] Trigger [b][color=ffff50]Tremor Burst[/color][/b], then reduce target's [b][color=cccc50]Tremor[/color][/b] by 2."    
             ]
         }

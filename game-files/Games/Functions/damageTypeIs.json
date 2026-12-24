@@ -1,0 +1,25 @@
+{
+    "Args": [
+        "testType"
+    ],
+    "Defaults": [
+    ],
+    "Sequence": [
+        {
+            "equals": [
+                {
+                    "refCall": [
+                        "dmgArr",
+                        "get",
+                        2
+                    ]
+                },
+                {
+                    "getVar": [
+                        "testType"
+                    ]
+                }
+            ]
+        }
+    ]
+}

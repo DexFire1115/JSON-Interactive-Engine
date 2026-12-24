@@ -1,0 +1,48 @@
+{
+    "Name": "Avery",
+    "Color": "#ffff00",
+    "Type": "Human",
+    "Class": "Lvl. 7",
+    "Attributes": {
+        "CurrentHealth": 80,
+        "MaxHealth": 80,
+        "CurrentStagger": 30,
+        "MaxStagger": 30,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "EmotionPoints": 6,
+        "SlashDamage": -1,
+        "PierceDamage": 0,
+        "BluntDamage": 0,
+        "SlashStagger": -1,
+        "PierceStagger": 0,
+        "BluntStagger": 1,
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Avery/Fervor",
+        "Avery/Slice",
+        "Avery/Le_Fauve",
+        "Avery/Savagery",
+        "Avery/Take_A_Bite",
+        "Avery/Still_Life"
+    ],
+    "Initialize": [
+        {
+            "passiveSetter": [
+                [
+                    "Battle_Abilities/Formal_Education",
+                    "DexHH/Crippler",
+                    "Feats/True_Colors_Born_Of_Conflict"
+                ]
+            ]
+        }
+    ]
+}

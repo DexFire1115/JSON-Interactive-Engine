@@ -1,0 +1,100 @@
+{
+    "Name": "Give me a Feast... Eh?...",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "SceneStartPost": [
+            {
+                "loop": [
+                    {
+                        "range": [
+                            10
+                        ]
+                    },
+                    [
+                        {
+                            "varCall": [
+                                {
+                                    "getUnitProp": [
+                                        "@Self",
+                                        "savedDice"
+                                    ]
+                                },
+                                "append_array",
+                                {
+                                    "createDiceArr": [
+                                        {
+                                            "getSelf": [
+                                                ""
+                                            ]
+                                        },
+                                        "Butcher/Passive"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "Caused-Bleed": [
+            {
+                "ifelse": [
+                    {
+                        "andBool": [
+                            {
+                                "hasStatus": [
+                                    "Bleed"
+                                ]
+                            },
+                            {
+                                "lte": [
+                                    {
+                                        "refCall": [
+                                            "statusArr",
+                                            "get",
+                                            2
+                                        ]
+                                    },
+                                    0
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "MealPrep",
+                                1,
+                                {
+                                    "ifelse": [
+                                        {
+                                            "lte": [
+                                                {
+                                                    "getStatus": [
+                                                        "Butcher/MealPrep",
+                                                        0,
+                                                        "@Self"
+                                                    ]
+                                                },
+                                                4
+                                            ]
+                                        },
+                                        [
+                                            "@Self"
+                                        ],
+                                        [
+                                            ""
+                                        ]
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

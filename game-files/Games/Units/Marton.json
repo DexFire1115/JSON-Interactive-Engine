@@ -8,8 +8,8 @@
         "MaxHealth": 70,
         "CurrentStagger": 40,
         "MaxStagger": 40,
-        "CurrentLight": 5,
-        "MaxLight": 5,
+        "CurrentLight": 6,
+        "MaxLight": 6,
         "LightRegen": 1,
         "SpeedDiceSize": 6,
         "SpeedDiceBase": 0,
@@ -41,7 +41,7 @@
     "Initialize": [
         {
             "statusInflict": [
-                "Marton_Intercept",
+                "Battle_Abilities/Interceptor",
                 1,
                 "@Self"
             ]

@@ -1,0 +1,152 @@
+{
+    "Name": "...OR I'LL HAVE TO DO IT MYSELF!",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Butcher_OR": [
+            {
+                "statusInflict": [
+                    "Butcher/Appetite",
+                    5,
+                    "@Self"
+                ]
+            }
+        ],
+        "Applied-Staggered": [
+            {
+                "readUnitTag": [
+                    "ButcherSpecialPhase",
+                    "@Self"
+                ]
+            }
+        ],
+        "ButcherSpecialPhase": [
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Statuses/Butcher_OR/Active",
+                    true
+                ]
+            },
+            {
+                "setAttributeModif": [
+                    "@Self",
+                    "SpeedDiceAmt",
+                    "+Modif",
+                    "Butcher_OR",
+                    1
+                ]
+            }
+        ],
+        "SceneStart": [
+            {
+                "ifelse": [
+                    {
+                        "varCall": [
+                            {
+                                "getAlliesArr": [
+                                ]
+                            },
+                            "all",
+                            {
+                                "lambda": [
+                                    "allDead",
+                                    [
+                                        {
+                                            "orSet": [
+                                                {
+                                                    "hasStatus": [
+                                                        "Killed",
+                                                        {
+                                                            "getVar": [
+                                                                "x",
+                                                                ""
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "notBool": [
+                                                        {
+                                                            "equals": [
+                                                                {
+                                                                    "getUnitDataElem": [
+                                                                        {
+                                                                            "getVar": [
+                                                                                "x",
+                                                                                ""
+                                                                            ]
+                                                                        },
+                                                                        "Type",
+                                                                        ""
+                                                                    ]
+                                                                },
+                                                                "Human"
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                {
+                                                    "equals": [
+                                                        {
+                                                            "getSelf": [
+                                                            ]
+                                                        },
+                                                        {
+                                                            "getVar": [
+                                                                "x",
+                                                                ""
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "x"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "readUnitTag": [
+                                "ButcherSpecialPhase",
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            "Statuses/Butcher_OR/Active",
+                            false
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Vulnerable",
+                                1,
+                                "@Self"
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Butcher/Appetite",
+                                2,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

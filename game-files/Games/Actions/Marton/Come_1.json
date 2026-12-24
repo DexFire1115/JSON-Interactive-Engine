@@ -25,6 +25,13 @@
             "Type": "BluntOffense",
             "Dice": 6,
             "Base": 0,
+            "Check": [
+                {
+                    "Modules/OngoingStruggle": [
+                        2
+                    ]
+                }
+            ],
             "Hit": [
                 {
                     "Modules/PlummyTune": [
@@ -33,6 +40,7 @@
                 }
             ],
             "Text": [
+                "[b][color=64ffff][lb]Check][/color][/b] +1 [b][color=ffffff]Power[/color][/b] for every scene that's concluded this combat (Max: 4).",
                 "[b][color=64ff64][lb]Hit][/color][/b] You may spend up to 3 [b][color=aa64ff]Emotion Points[/color][/b] to inflict that much [b][color=cccc50]Tremor[/color][/b] on all foes. If there's only 1 foe, inflict an additional [b][color=cccc50]Tremor[/color][/b] as long as at least 1 point was spent this way."
             ]
         },

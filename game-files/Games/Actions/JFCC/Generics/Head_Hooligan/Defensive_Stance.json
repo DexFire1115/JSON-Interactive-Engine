@@ -1,0 +1,30 @@
+{
+    "Name": "Defensive Stance",
+    "Cost": 1,
+    "OnUse": [
+        {
+            "statusInflict": [
+                "Protection",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 1 [b][color=5080cc]Protection[/color][/b]."
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 6,
+            "Base": 0,
+        },
+        {
+            "Type": "BluntOffense",
+            "Dice": 6,
+            "Base": 1
+        },
+    ],
+    "PostText": [
+    ]
+}

@@ -1,0 +1,55 @@
+{
+    "Name": "Light Swing",
+    "Cost": 0,
+    "Proactive": [
+        {
+            "setVar": [
+                "ProactivePower",
+                true,
+                "@Action"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ff6480][lb]Proactive][/color][/b] All Dice on this skill gain +1 [b][color=ffffff]Power[/color][/b]."
+    ],
+    "Check": [
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "ProactivePower",
+                        false,
+                        "@Action"
+                    ]
+                },
+                [
+                    {
+                        "changePower": [
+                            1
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "SlashOffense",
+            "Dice": 6,
+            "Base": 0,
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Tethmott/SawbladeTrigger"
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Trigger effects of [b][color=fff0ee]Sawblade[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

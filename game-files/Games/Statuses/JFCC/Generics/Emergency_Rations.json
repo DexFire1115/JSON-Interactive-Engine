@@ -1,0 +1,44 @@
+{
+    "Name": "Open Wound",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "SceneStart": [
+            {
+                "ifelse": [
+                    {
+                        "hasStatus": [
+                            "Staggered",
+                            "@Self"
+                        ]
+                    },
+                    [
+                        "return"
+                    ]
+                ]
+            },
+            {
+                "selfQueryYN": [
+                    "Spend 1 [b][color=ffeecc]Light[/color][/b] to regain 10 [b][color=ff6464]Health[/color][/b] and 5 [b][color=ffff64]Stagger Resist[/color][/b].",
+                    [
+                        {
+                            "changeLight": [
+                                -1
+                            ]
+                        },
+                        {
+                            "dealMixed": [
+                                -10,
+                                -5,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "At the start of a scene, unless [b][color=ffff64]Staggered[/color][/b], this unit may spend 1 [b][color=ffeecc]Light[/color][/b] to regain 10 [b][color=ff6464]Health[/color][/b] and 5 [b][color=ffff64]Stagger Resist[/color][/b]."
+    ]
+}
