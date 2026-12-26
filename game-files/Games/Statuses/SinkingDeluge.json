@@ -1,6 +1,7 @@
 {
     "Name": "Sinking Deluge",
     "Color": "#5064ff",
+    "Type": "Trigger",
     "Conditions": {
         "Applied-SinkingDeluge": [
             {
@@ -56,10 +57,8 @@
                     {
                         "sub": [
                             {
-                                "refCall": [
-                                    "dmgArr",
-                                    "get",
-                                    1
+                                "getStagger": [
+                                    
                                 ]
                             },
                             {

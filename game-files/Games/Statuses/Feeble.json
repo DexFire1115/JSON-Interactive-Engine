@@ -1,6 +1,7 @@
 {
     "Name": "Feeble",
     "Color": "#cc5050",
+    "Type": "Debuff",
     "Conditions": {
         "Check": [
             {

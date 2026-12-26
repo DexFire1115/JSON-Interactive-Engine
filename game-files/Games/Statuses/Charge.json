@@ -1,6 +1,7 @@
 {
     "Name": "Charge",
     "Color": "#50cccc",
+    "Type": "Boon",
     "Conditions": {
         "BeforeDie": [
             {

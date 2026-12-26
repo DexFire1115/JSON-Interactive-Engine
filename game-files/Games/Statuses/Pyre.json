@@ -1,6 +1,7 @@
 {
     "Name": "Pyre",
     "Color": "#ff5032",
+    "Type": "Ailment",
     "Conditions": {
         "_": null,
         "ValidateDamage": [

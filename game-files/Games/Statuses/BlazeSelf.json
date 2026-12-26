@@ -1,6 +1,7 @@
 {
     "Name": "Blaze",
     "Color": "#ff6450",
+    "Type": "Trigger",
     "Conditions": {
         "Applied-BlazeSelf": [
             {

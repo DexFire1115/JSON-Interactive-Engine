@@ -1,6 +1,7 @@
 {
     "Name": "Strength",
     "Color": "#cc5050",
+    "Type": "Buff",
     "Conditions": {
         "Check": [
             {

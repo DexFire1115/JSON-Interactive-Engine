@@ -1,6 +1,7 @@
 {
     "Name": "Killed",
     "Color": "#ff6464",
+    "Type": "System",
     "Passive": true,
     "Hidden": true,
     "Conditions": {

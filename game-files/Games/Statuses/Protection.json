@@ -1,6 +1,7 @@
 {
     "Name": "Protection",
     "Color": "#5080cc",
+    "Type": "Buff",
     "Conditions": {
         "Applied-Protection": [
             {

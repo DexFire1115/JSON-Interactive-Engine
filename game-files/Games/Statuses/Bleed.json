@@ -1,6 +1,7 @@
 {
     "Name": "Bleed",
     "Color": "#cc5064",
+    "Type": "Ailment",
     "MaxStack": {
         "add": [
             5,

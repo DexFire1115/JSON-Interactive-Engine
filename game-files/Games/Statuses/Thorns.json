@@ -1,6 +1,7 @@
 {
     "Name": "Thorns",
     "Color": "#50cc80",
+    "Type": "Boon",
     "Conditions": {
         "HitReceived": [
             {

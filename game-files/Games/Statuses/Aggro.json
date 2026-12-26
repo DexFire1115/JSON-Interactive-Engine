@@ -1,6 +1,7 @@
 {
     "Name": "Aggro",
     "Color": "#ff8064",
+    "Type": "Boon",
     "MinStack": 0,
     "Conditions": {
         "InterceptCheck": [

@@ -1,6 +1,7 @@
 {
     "Name": "Haste",
     "Color": "#ffaa64",
+    "Type": "Buff",
     "Conditions": {
         "SceneStart": [
             {

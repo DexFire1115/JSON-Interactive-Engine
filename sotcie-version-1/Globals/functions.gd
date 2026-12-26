@@ -1,3 +1,5 @@
+#region ClassVars
+
 extends Node
 
 enum {UNOPPOSED = 0, CLASH_WIN = 1, CLASH_TIE = 2, CLASH_LOSE = 3}
@@ -18,6 +20,12 @@ enum {OVERRIDE = 0, CANCEL = 1, APPEND_FRONT = 2, APPEND_REAR = 3, APPEND_FOLLOW
 @export var cache: Dictionary[String, Variant] = {}
 @export var references: Dictionary[String, Variant] = {}
 @export var stack: Array[String] = []
+
+#endregion
+
+
+
+#region JCalls
 
 func callj(method: String, args: Array) -> Variant:
 	#print(stack, " and ", references)
@@ -73,7 +81,7 @@ func propCallFrom(object: Object, property: String, method: String, ...args: Arr
 # Deprecated (Day 32)
 func objCall(object: Object, method: String, ...args: Array) -> Variant:
 	if(object == null): 
-		print("ALERT ", method, " ", args)
+		printerr("ALERT ", method, " ", args)
 		return null
 	if(!object.has_method(method)): return null
 	return object.callv(method, args)
@@ -85,7 +93,7 @@ func varCall(variant, method: String, ...args: Array) -> Variant:
 func refCall(ref: String, method: String, ...args: Array) -> Variant:
 	var refval = getAnyVar(ref)
 	if(refval == null): 
-		print("ALERT ", ref, "." , method, " ", args)
+		printerr("ALERT ", ref, "." , method, " ", args)
 		return null
 	return Callable.create(refval, method).callv(args)
 
@@ -93,6 +101,8 @@ func dieCall(method: String, ...args: Array) -> Variant:
 	var die = getAnyVar("DieData")
 	if(die == null): return null
 	return die.callv(method, args)
+
+#endregion
 
 func parseRef(varName: String) -> String:
 	#if(references.has(varName)): return varName
@@ -107,8 +117,9 @@ func parseRef(varName: String) -> String:
 func clearScope(stackName := ""):
 	if(stackName.is_empty()): stackName = "/".join(stack)
 	if(stackName.begins_with("*")): stackName = stackName.substr(1)
+	stackName = stackName
 	for k: String in references.keys():
-		if(k.split("/").has(stackName)):
+		if(k.trim_prefix("*").begins_with(stackName)):
 			references.erase(k)
 
 func sequence(stackName: String, calls := [], args := {}):
@@ -555,7 +566,6 @@ func eraseDmgArrModifGeneric(index: int, modif: String, source: String, customAr
 
 
 
-
 func changeLight(amt := 0, target := "@Self") -> Array:
 	var dataArr := [-1, -1, -1]
 	target = getSingleTarget(target)
@@ -707,6 +717,10 @@ func statusNextStack():
 		await statusInflict(statusName, statusData.dget("NextStack", 0), getUnit("@Self"))
 		statusData.erase("NextStack")
 
+
+
+
+
 func changePower(amt: int, die := DataTree.new()):
 	changeDieField("Base", add, 0, amt, die)
 
@@ -798,6 +812,10 @@ func queryQInt(query: String, choices: Array, default := -1, persistTitle := tru
 func codeInjection(method: String, argSet := {}):
 	if(fileTree.has("Functions/" + method.trim_prefix("/") + ".json")): return await jFunc(method, [argSet])
 
+
+
+
+
 func sceneStart():
 	#print("< - - - SCENE - - - >")
 	for u in unitList.keys().duplicate():
@@ -855,7 +873,13 @@ func nextTurnPrintout():
 
 
 
+
+
 func nextTurn(dice := "", isProactive := true) -> String:
+	#await newNextTurn(getUnitFromDice(getNextSpeedDie()))
+	#nextTurnPrintout()
+	#return ""
+	
 	var isSavedDice := diceList.is_empty()
 	var canDeploy := !isProactive
 	if(dice.is_empty()): dice = getNextSpeedDie(!isSavedDice)
@@ -1008,19 +1032,167 @@ func interceptCheck(unit: String, proactive: String, reactives: Array) -> Array:
 
 
 
-func getNextUnitSpeedDie(unit: String, searchUnused := true) -> String:
+
+
+
+func newNextTurn(unit := "", targetID := "") -> Variant:
+	var isSavedDice := diceList.is_empty()
+	var die := getNextSpeedDie(!isSavedDice)
+	if(unit.is_empty()): unit = getUnitFromDice(die)
+	if(unit.is_empty()): return "_"
+	if(!unitList.has(unit)): return "_"
+	if(await isInactive(unitList[unit].dataSet)): 
+		removeSpeedDice(die)
+		return "_"
+	# Autochecks & Voids
+	var side := getSide(unit)
+	var targetDict: Dictionary[String, int] = {}
+	if(!targetID.is_empty()): # TargetID exists, is a defer call
+		targetDict.set(unit, -1)
+		await runIntercepts(targetID, targetDict)
+		unit = targetDict.keys()[0]
+		die = getNextUnitSpeedDie(unit, !isSavedDice)
+		targetDict = {targetID: -1}
+	else: # Target dosn't exist, make a selection
+		if(await selectTarget(unit, targetDict, isSavedDice) == 0):
+			if(isSavedDice): removeSpeedDice(die)
+			else: saveSpeedDice(die)
+			return unit # No Target , Hold/Void case
+	var actID := await skillSelect(unit, true, isSavedDice, side == "A")
+	if(side == "A" && actID == -1): # If Player is defering
+		if(await newNextTurn(targetDict.keys()[0], unit) is int): return unit
+		# Enemy is returning int actID, which means resolved, 
+		# or String which means unopposed no contest
+		actID = await skillSelect(unit, true, isSavedDice)
+		# Cannot Defer, must act
+	if(actID < 0): 
+		if(isSavedDice): removeSpeedDice(die)
+		else: saveSpeedDice(die)
+		return unit # Hold/Void Speed Die
+	addLog("wiudhwqid")
+	addLog(die)
+	removeSpeedDice(die)
+	var atkWeight: int = getAction(actID, "data/AttackWeight", 1)
+	for i in range(atkWeight - 1):
+		selectTarget(unit, targetDict, i + 2, atkWeight)
+	await runIntercepts(unit, targetDict, atkWeight)
+	for u in targetDict:
+		targetDict[u] = await skillSelect(u, false)
+	await executeSkillsByID(unit, targetDict.keys(), actID, targetDict.values())
+	return actID
+
+
+
+func selectTarget(unit: String, targetDict: Dictionary[String, int], selNum := 0, selMax := 0) -> int:
+	var targetList = []
+	var atkweightAppend := ""
+	if(selNum * selMax == 0): # First Target
+		targetList.append("*v" if(selNum)else "*h")
+	else: # Attackweight Case
+		atkweightAppend = "[color=ffff64](" + str(selNum) + "/" + str(selMax) + ")[/color]"
+	targetList.append_array(
+		unitList.keys().filter(func(x: String): return !(x.contains("*") || targetDict.has(x))))
+	if(targetList.is_empty()): return 0
+	addLog("[u]" + getIDTag(unit) + "[b]: Select Target " + atkweightAppend + ":[/b][/u]")
+	EventBus.emit_signal("targetListDisplay", targetList)
+	var answer = await queryInt("", range(targetList.size()), 0)
+	targetDict.set(targetList[answer], -1)
+	return answer
+
+func runIntercepts(unit: String, targetDict: Dictionary[String, int], weight := 1):
+	var interceptCount := 0
+	for u in unitList.keys():
+		if(targetDict.keys().has(u) || u == unit): continue
+		if(await isInactive(getUnitData(u))): continue
+		var interceptArr := await interceptCheck(u, unit, targetDict.keys())
+		if(interceptArr[0]):
+			targetDict.erase(interceptArr[1])
+			targetDict.set(u, -1)
+			await readUnitTag("Protected", interceptArr[1], {
+				"Self": interceptArr[1],
+				"Target": unit,
+				"Interceptor": u
+			})
+			interceptCount += 1
+		if(interceptCount >= weight): break
+
+func skillSelect(unit: String, isProactive: bool, isSavedDice := false, isPlayer := false) -> int:
+	var actionList := []
+	var unitData := getUnitData(unit)
+	var optionInts := [0]
+	var altOption := false
+	if(isProactive):
+		actionList.append(
+			"*[b][color=ff6480]Void Speed Die[/color][/b]" if(isSavedDice)
+			else "*[b][color=6480ff]Hold Speed Die[/color][/b]"
+		)
+		if(isPlayer):
+			optionInts.append(1)
+			altOption = true
+			actionList.append("*[b][color=64ccff]Defer to Enemy[/color][/b]")
+	else:
+		actionList.append("*[b][color=ff6464]No Contest[/color][/b]")
+		if(!unitList[unit].savedDice.is_empty()):
+			optionInts.append(1)
+			altOption = true
+			actionList.append("*[b][color=64ffff]Deploy Saved Dice[/color][/b]")
+	var defaultCount = optionInts.size()
+	actionList.append_array(Array(unitData.safeGet("Actions", TYPE_ARRAY)).duplicate_deep())
+	for i in range(optionInts.size(),actionList.size()):
+		if(isUsable(unitData, DataTree.new(fileTree.safeGet("Actions/" + actionList[i],
+			TYPE_DICTIONARY)), actionList[i])): optionInts.append(i)
+	var answer := 0
+	if(actionList.size() > 1):
+		addLog("[u]" + urlStr(getIDTag(unit), "*dun " + unit) + "[b]: Select Action:[/b][/u]")
+		EventBus.emit_signal("skillListDisplay", unit, actionList)
+		answer = await queryInt("", optionInts, 0)
+	if(answer == 0): return -2 # Hold / Void / No Contest
+	if(answer == 1 && altOption):
+		if(isProactive): return -1 # Defer
+		else: return await instantiateAction(unit, await savedDieQueue(unit), isProactive) # Deploy
+	if(getUnitProp(unit, "speedDie")[0] == ""): removeSpeedDice(getNextUnitSpeedDie(unit, isSavedDice))
+	# TODO: Will Allow selection later
+	if(switches["skillUseDisp"]): EventBus.emit_signal("skillListDisplay", unit, actionList, answer - defaultCount)
+	return await instantiateAction(unit, actionList[answer], isProactive) # Regular
+
+
+func savedDieQueue(unit: String):
+	var savediceList := Array(unitList[unit].savedDice.duplicate())
+	var savediceNums := range(savediceList.size())
+	savediceList.push_front("*[b][color=64ff64]Deploy Dice[/color][/b]")
+	var selectedInts := []
+	var optionInts := []
+	var answer = -1
+	while(answer != 0 && savediceList.size() > 1):
+		addLog("[u]" + getIDTag(unit) + "[b]: Select Saved Dice:[/b][/u]")
+		optionInts = range(savediceList.size())
+		EventBus.emit_signal("savediceListDisplay", unit, savediceList, optionInts)
+		answer = await queryInt("", optionInts, 0)
+		if(answer == 0): break
+		selectedInts.append(savediceNums[answer - 1])
+		savediceList.remove_at(answer)
+		savediceNums.remove_at(answer - 1)
+		if(savediceList.size() == 1): break
+	return "SaveDice" + str(selectedInts)
+
+
+
+
+
+
+func getNextUnitSpeedDie(unit: String, searchActiveOrSaved := true) -> String:
 	unit = getSingleTarget(unit)
 	if(!unitList.has(unit)): return ""
 	
-	var dict := diceList if(searchUnused) else saveList
+	var dict := diceList if(searchActiveOrSaved) else saveList
 	var unitKeys := dict.keys().filter(func(key: String): return key.begins_with(unit))
 	var unitDict := {}
 	for k in unitKeys: unitDict.set(k, dict[k])
 	var val = highestInDict(unitDict)
 	return(val if(val != null) else "")
 
-func getNextSpeedDie(searchUnused := true) -> String:
-	var dict = diceList if(searchUnused) else saveList
+func getNextSpeedDie(searchActiveOrSaved := true) -> String:
+	var dict = diceList if(searchActiveOrSaved) else saveList
 	var val = highestInDict(dict)
 	return(val if(val != null) else "")
 
@@ -1048,6 +1220,7 @@ func remAllUnitSpeedDice(unit: String):
 
 # Removes next die if unspecified
 func removeSpeedDice(die := "") -> int:
+	addLog("using " + die)
 	GameManager.recordSpeedDie()
 	if(die.is_empty()): die = getNextSpeedDie(!diceList.is_empty())
 	if(die.is_empty()): return -1 # No Dice to Remove
@@ -1120,28 +1293,38 @@ func actionSaveDie(unit: String, die: DataTree, dieArr: Array):
 
 func instantiateAction(unit: String, action: String, isProactive: bool) -> int:
 	var aid := await createAction(unit, action)
+	changeLight(-getAction(aid, "data/Cost", 0) , unit)
+	if(getAction(aid, "data/Emotion") != null): changeEmotion(-getAction(aid, "data/Emotion", 0), unit)
 	setUnitProp(unit, "action", aid)
-	await readActionTag("Eminence", unit)
-	if(isProactive): await readActionTag("Proactive", unit)
-	else: await readActionTag("Reactive", unit)
-	if(getUnitDataElem(unit, "Vars/ActionUses/" + action, 0) >= getAction(aid, "data/Limit", 0)
-	&& getAction(aid, "data/Limit", 0) > 0):
-		await readActionTag("Exhaust", unit)
+	await readActionTag("InitEminence", unit)
+	if(isProactive): await readActionTag("InitProactive", unit)
+	else: await readActionTag("InitReactive", unit)
+	if(getAction(aid, "data/isExhaust", false)):
+		await readActionTag("InitExhaust", unit)
 	moveCounterDice(aid)
-	await readActionTag("OnUse", unit)
+	await readActionTag("InitUse", unit)
 	return aid
 
-func executeTurnSkill(u1: String, u2: Array, a1: int, a2: Array):
-	pass
+
+
+
 
 func executeAWSkill(u1: String, u2: Array, a1: String, a2: Array) -> void:
+	print("Execute AW Skill Call : ")
+	print(u1 , " v . ", u2)
 	print(a1 , " v . ", a2)
 	if(!unitList.has(u1)): return
 	if(u2.size() != a2.size() || u2.size() == 0): return
 	for u in u2: if(!unitList.has(u)): return
-	var u1id := await createAction(u1, a1)
+	var u1id := await instantiateAction(u1, a1, true)
 	var u2id: Array[int] = []
-	for i in u2.size(): u2id.append(await createAction(u2[i], a2[i]))
+	for i in u2.size(): u2id.append(await instantiateAction(u2[i], a2[i], false))
+	executeSkillsByID(u1, u2, u1id, u2id)
+	
+func executeSkillsByID(u1: String, u2: Array, u1id: int, u2id: Array[int]):
+	if(!unitList.has(u1)): return
+	if(u2.size() != u2id.size() || u2.size() == 0): return
+	for u in u2: if(!unitList.has(u)): return
 	var u1dice := Array(getAction(u1id, "diceArr", []))
 	var u2dice := []
 	for id in u2id: u2dice.append(Array(getAction(id, "diceArr", [])))
@@ -1173,8 +1356,7 @@ func executeAWSkill(u1: String, u2: Array, a1: String, a2: Array) -> void:
 	await readActionTag("Eminence", u1)
 	await readActionTag("Proactive", u1)
 	await readActionTag("OnUse", u1, {"targetArr": u2, "_": null})
-	if(getUnitDataElem(u1, "Vars/ActionUses/" + a1, 0) >= getAction(u1id, "data/Limit", 0)
-	&& getAction(u1id, "data/Limit", 0) > 0):
+	if(getAction(u1id, "data/isExhaust", false)):
 		await readActionTag("Exhaust", u1)
 	moveCounterDice(u1id)
 	for i in u2.size():
@@ -1182,8 +1364,7 @@ func executeAWSkill(u1: String, u2: Array, a1: String, a2: Array) -> void:
 		await readActionTag("Eminence", u2[i])
 		await readActionTag("Reactive", u2[i])
 		await readActionTag("OnUse", u2[i])
-		if(getUnitDataElem(u2[i], "Vars/ActionUses/" + a2[i], 0) >= getAction(u2id[i], "data/Limit", 0)
-		&& getAction(u2id[i], "data/Limit", 0) > 0):
+		if(getAction(u2id[i], "data/isExhaust", false)):
 			await readActionTag("Exhaust", u2[i])
 		moveCounterDice(u2id[i])
 		
@@ -1285,78 +1466,7 @@ func afterSkillAW(u1: String, u2: Array, data: Dictionary):
 		data["a2Finished?"][i] = subdata["a2Finished?"]
 
 func executeSkills(u1: String, u2: String, a1: String, a2: String) -> void:
-	if(!unitList.has(u1)): return
-	if(!unitList.has(u2)): return
-	var u1id := await createAction(u1, a1)
-	var u2id := await createAction(u2, a2)
-	var u1dice := Array(getAction(u1id, "diceArr", []))
-	var u2dice := Array(getAction(u2id, "diceArr", []))
-	var clashData := {
-		"u1oldHealth": getUnitData(u1).safeGet("Attributes/CurrentHealth", -1),
-		"u1oldStagger": getUnitData(u1).safeGet("Attributes/CurrentStagger", -1),
-		"u1oldEmotion": getUnitData(u1).safeGet("Attributes/EmotionPoints", -1),
-		"u2oldHealth": getUnitData(u2).safeGet("Attributes/CurrentHealth", -1),
-		"u2oldStagger": getUnitData(u2).safeGet("Attributes/CurrentStagger", -1),
-		"u2oldEmotion": getUnitData(u2).safeGet("Attributes/EmotionPoints", -1),
-		"a1Finished?": false,
-		"a2Finished?": false
-	}
-	setUnitProp(u1, "target", u2)
-	setUnitProp(u2, "target", u1)
-	setUnitProp(u1, "action", u1id)
-	setUnitProp(u2, "action", u2id)
-	await readActionTag("Eminence", u1)
-	await readActionTag("Eminence", u2)
-	await readActionTag("Proactive", u1)
-	await readActionTag("Reactive", u2)
-	await readActionTag("OnUse", u1)
-	await readActionTag("OnUse", u2)
-	if(getSkillUses(getUnitData(u1), a1) >= getAction(u1id, "data/Limit", 0)
-	&& getAction(u1id, "data/Limit", 0) > 0):
-		await readActionTag("Exhaust", u1)
-	if(getSkillUses(getUnitData(u2), a2) >= getAction(u2id, "data/Limit", 0)
-	&& getAction(u2id, "data/Limit", 0) > 0):
-		await readActionTag("Exhaust", u2)
-	moveCounterDice(u1id)
-	moveCounterDice(u2id)
-	while(!(u1dice.is_empty() && u2dice.is_empty())):
-		if(u1dice.is_empty()): await afterSkill(u1, u2, clashData, true)
-		if(u2dice.is_empty()): await afterSkill(u1, u2, clashData, false)
-		var d1 := DataTree.new({} if(u1dice.is_empty()) else
-			getDiceData(u1dice.front(), u1id).duplicate_deep())
-		var d2 := DataTree.new({} if(u2dice.is_empty()) else
-			getDiceData(u2dice.front(), u2id).duplicate_deep())
-		setUnitProp(u1, "dieData", d1)
-		setUnitProp(u2, "dieData", d2)
-		if(!d1.isEmpty()): await readDieTag("BeforeDie", u1)
-		if(!d2.isEmpty()): await readDieTag("BeforeDie", u2)
-		var result := await executeClash(
-			u1, u2, d1, d2)
-		if(result.is_empty()):
-			if(u2dice.is_empty()):
-				unitList[u1].savedDice.push_back(u1dice.pop_front())
-			else:
-				unitList[u2].savedDice.push_back(u2dice.pop_front())
-			continue
-		if(result[0] != 0): changeEmotion(1, u1, false)
-		if(result[1] != 0): changeEmotion(1, u2, false)
-		if(result[2] == 0): u1dice.pop_front()
-		if(result[3]== 0): u2dice.pop_front()
-
-	await afterSkill(u1, u2, clashData, true)
-	await afterSkill(u1, u2, clashData, false)
-	var u1Emotion = getUnitData(u1).safeGet("Attributes/EmotionPoints", -1)
-	consoleCommand("emotionDisplay", u1, [clashData["u1oldEmotion"], u1Emotion])
-	var u2Emotion = getUnitData(u2).safeGet("Attributes/EmotionPoints", -1)
-	consoleCommand("emotionDisplay", u2, [clashData["u2oldEmotion"], u2Emotion])
-	setUnitProp(u1, "target", "")
-	setUnitProp(u2, "target", "")
-	setUnitProp(u1, "action", -1)
-	setUnitProp(u2, "action", -1)
-	clearScope(getAction(u1id, "path", ""))
-	clearScope(getAction(u2id, "path", ""))
-	unitList[u1].speedDie = ["", false]
-	unitList[u2].speedDie = ["", false]
+	executeAWSkill(u1, [u2], a1, [a2])
 
 func afterSkill(u1: String, u2: String, data: Dictionary, isU1: bool):
 	if(isU1):
@@ -1399,6 +1509,8 @@ func createAction(unit: String, action: String) -> int:
 	data.dset("Uses", data.dget("Uses", 0) + 1)
 	var dataCopy = Dictionary(data.dataset).duplicate_deep()
 	actionTree.dset("data", dataCopy)
+	dataCopy.set("isExhaust", getUnitDataElem(unit, "Vars/ActionUses/" + action, 0) >= getAction(actionID, "data/Limit", 0)
+		&& getAction(actionID, "data/Limit", 0) > 0)
 	if(isIntercept):
 		dataCopy.set("Intercept", true)
 		await readActionTag("OnIntercept", unit)
@@ -1538,6 +1650,13 @@ func executeClash(u1: String, u2: String, d1: DataTree, d2: DataTree) -> Array:
 	d2Data.dset("Recycle", recycleDieCheck(d2Data, d1Data, d2Result))
 	return [d1Result, d2Result, d1Data.dget("Recycle", 0), d2Data.dget("Recycle", 0)]
 
+
+
+
+
+
+
+
 func readUnitTag(tag: String, unit: String, metadata := {}, defaultSeq := [], propDown := false):
 	print("\n\nUNT TAG = ", tag, " @ ", getUnit(unit), " (", unit, ")")
 	var unitData = getUnitData(unit)
@@ -1597,6 +1716,13 @@ func composeConditionMetaData(unit: String) -> Dictionary:
 		"DieData": getUnitProp(unit, "dieData"),
 	}
 
+
+
+
+
+
+
+
 func clashEval(d1: DataTree, d2: DataTree) -> Array:
 	var d1Result = d1.dget("Result/0", 0)
 	var d2Result = d2.dget("Result/0", 0)
@@ -1641,6 +1767,10 @@ func rollDieResult(unit: String, die: DataTree, method: String, args: Array, typ
 	die.dset("rawResult", await callj(method, args))
 	if(!type.contains("*")): await readDieTag("RolledDie", unit, {"RollType": type})
 	return die.dget("rawResult", 0)
+
+
+
+
 
 func getDiceData(die: String, id := -1) -> Dictionary:
 	var dieParse := die.rsplit("/", true, 1)
@@ -1695,6 +1825,11 @@ func dmgType(die: DataTree) -> String:
 func getDieType(die: DataTree) -> String:
 	return die.safeGet("Type", TYPE_STRING)
 
+
+
+
+
+
 func applyResistance(unit: String, type: String, customArr := []):
 	var dmgArr := getDmgArr(customArr)
 	var resArr := await getResistance(unit, type)
@@ -1730,6 +1865,11 @@ func eraseAttributeModif(unit: String, attribute: String, modif: String, source:
 	if(eraseComplexData(attributeData, modif, source)):
 		unitList[unit].dataSet.dset("Attributes/" + attribute, attributeData.get("Base"))
 
+
+
+
+
+#region Generic Complex Data
 
 func getComplexData(indata, default := 0) -> int:
 	if(indata is Dictionary): indata = DataTree.new(indata)
@@ -1782,7 +1922,6 @@ func eraseComplexData(indata, modif: String, source: String) -> bool:
 	Array(data.dget("opsPrio", [])).pop_at(index)
 	return opsArr.is_empty()
 
-
 func createComplexModif(modif: String, appMethod: String, redMethod: String, base, priority := INT32_MAX):
 	if(getVar("*ComplexOp/" + modif) != null): printerr("COLLISION -> Modif Name = ", modif)
 	setVar("*ComplexOp/" + modif, {
@@ -1792,6 +1931,10 @@ func createComplexModif(modif: String, appMethod: String, redMethod: String, bas
 		"priority": priority
 	})
 
+#endregion
+
+
+
 func getIDTag(unit: String) -> String:
 	unit = getSingleTarget(unit)
 	if(!unitList.has(unit)): return ""
@@ -1800,11 +1943,22 @@ func getIDTag(unit: String) -> String:
 	if(!(unitColor is String)): unitColor = "aaaaaa"
 	return boldStr(colorStr("[lb]" + unit + "]", unitColor))
 
+func getSide(unit: String) -> String:
+	unit = getSingleTarget(unit).to_upper()
+	var counter = 0
+	for c in unit:
+		if(c.is_valid_int()): return unit.substr(0, counter)
+		counter += 1
+	return unit
 
 func playSound(sound: String):
 	if(!GameManager.soundDict.has(sound)): return
 	EventBus.emit_signal("playSound", GameManager.soundDict[sound])
 
+
+
+
+#region BBCode Strings
 
 func boldStr(text: String) -> String:
 	return "[b]" + text + "[/b]"
@@ -1820,6 +1974,14 @@ func urlStr(text: String, url: String) -> String:
 
 func colorStr(text: String, color: String) -> String:
 	return "[color=" + color + "]" + text + "[/color]"
+
+#endregion
+
+
+
+
+
+#region MacroUtils
 
 func consoleExecute(dest: String, ref: String, ...args: Array) -> Variant:
 	EventBus.callv("emit_signal", joinArr(["consoleStore", dest, ref], args))
@@ -1839,6 +2001,13 @@ func addMacro(m: String):
 	for a in aliases:
 		jcaliases.set(a, m)
 
+#endregion
+
+
+
+
+
+#region GameLoading
 
 func loaderCommand(loadFunc) -> void:
 	if(loadFunc == null): return
@@ -1869,3 +2038,5 @@ func runGameStat() -> void:
 			addUnit(k, fileTree.dget("Units/" + unitName, {}))
 	
 	GameManager.pushConsole()
+
+#endregion

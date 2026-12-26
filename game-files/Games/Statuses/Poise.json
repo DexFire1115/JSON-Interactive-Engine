@@ -1,6 +1,7 @@
 {
     "Name": "Poise",
     "Color": "#aacccc",
+    "Type": "Boon",
     "Conditions": {
         "BeforeDie": [
             {

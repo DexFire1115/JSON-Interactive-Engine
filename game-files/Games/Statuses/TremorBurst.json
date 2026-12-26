@@ -1,6 +1,7 @@
 {
     "Name": "Tremor Burst",
     "Color": "#ffff50",
+    "Type": "Trigger",
     "Conditions": {
         "Applied-TremorBurst": [
             {

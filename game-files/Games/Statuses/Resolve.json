@@ -1,6 +1,7 @@
 {
     "Name": "Resolve",
     "Color": "#ffcc50",
+    "Type": "Buff",
     "Conditions": {
         "Applied-Resolve": [
             {
