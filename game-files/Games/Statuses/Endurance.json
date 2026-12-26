@@ -1,6 +1,7 @@
 {
     "Name": "Endurance",
     "Color": "#50cc50",
+    "Type": "Buff",
     "Conditions": {
         "Check": [
             {

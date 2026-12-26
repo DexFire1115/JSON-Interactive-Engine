@@ -1,6 +1,7 @@
 {
     "Name": "Sinking",
     "Color": "#5064cc",
+    "Type": "Ailment",
     "Conditions": {
         "SceneEnd": [
             {

@@ -1,6 +1,7 @@
 {
     "Name": "Fragile",
     "Color": "#8050cc",
+    "Type": "Debuff",
     "Conditions": {
         "Applied-Fragile": [
             {

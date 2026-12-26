@@ -1,6 +1,7 @@
 {
     "Name": "Tremor",
     "Color": "#cccc50",
+    "Type": "Ailment",
     "MaxStack": {
         "add": [
             30,

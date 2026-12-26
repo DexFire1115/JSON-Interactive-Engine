@@ -1,6 +1,7 @@
 {
     "Name": "Bind",
     "Color": "#ffaa64",
+    "Type": "Debuff",
     "Conditions": {
         "SceneStart": [
             {

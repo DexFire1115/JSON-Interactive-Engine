@@ -1,6 +1,7 @@
 {
     "Name": "Vulnerable",
     "Color": "#aa6450",
+    "Type": "Debuff",
     "Conditions": {
         "Applied-Vulnerable": [
             {

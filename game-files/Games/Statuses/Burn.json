@@ -1,6 +1,7 @@
 {
     "Name": "Burn",
     "Color": "#cc6450",
+    "Type": "Ailment",
     "Conditions": {
         "_": null,
         "SceneEnd": [

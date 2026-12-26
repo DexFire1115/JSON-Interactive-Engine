@@ -1,6 +1,7 @@
 {
     "Name": "Safeguard",
     "Color": "#ccbbaa",
+    "Type": "Boon",
     "Conditions": {
         "ValidateStatus": [
             {

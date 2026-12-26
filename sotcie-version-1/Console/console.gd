@@ -520,7 +520,6 @@ func displaySkillDice(action, index: int):
 			displaySkillDice(data, i)
 		return
 	
-	print(diceList, " and ", index)
 	var d = DataTree.new(diceList[index])
 	addLog("  " + getDieHeader(d))
 	
@@ -651,9 +650,17 @@ func displayTargetOptions(options: Array):
 	for i in options.size():
 		var strIndex := str(i)
 		var text := ""
-		text += addStyle(" " + urlStr(strIndex, strIndex) + " | ", "ffeecc", true)
-		text += urlStr(getNameTag(options[i]), "*dun " + options[i])
-		addPushConsole(text)
+		if(options[i].begins_with("*")):
+			text += addStyle(" " + urlStr(strIndex, strIndex) + " | ", "cceeff", true)
+			if(options[i] == "*v"):
+				text += "[b][color=ff6480]Void Speed Die[/color][/b]"
+			else:
+				text += "[b][color=6480ff]Hold Speed Die[/color][/b]"
+		else:
+			text += addStyle(" " + urlStr(strIndex, strIndex) + " | ", "ffeecc", true)
+			text += urlStr(getNameTag(options[i]), "*dun " + options[i])
+		addLog(text)
+	refreshConsole()
 
 func displaySpeedDiceCommand(_args: PackedStringArray) -> int:
 	addLog(underlineStr(boldStr("Speed Dice Turn Order")))

@@ -1,6 +1,7 @@
 {
     "Name": "Paralyze",
     "Color": "#ccaa50",
+    "Type": "Ailment",
     "Conditions": {
         "BeforeDie": [
             {
