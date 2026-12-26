@@ -949,8 +949,6 @@ func nextTurn(dice := "", isProactive := true) -> String:
 	var actionChoice: String = actionList[answer]
 	if(switches["skillUseDisp"]): EventBus.emit_signal("skillListDisplay", unitName, actionList, answer - defaultCount)
 	var actionData := DataTree.new(fileTree.safeGet("Actions/" + actionChoice, TYPE_DICTIONARY))
-	changeLight(-actionData.dget("Cost") , unitName)
-	if(actionData.has("Emotion")): changeEmotion(-actionData.dget("Emotion") , unitName)
 	if(!isProactive): return actionChoice
 	
 	var targetList = unitList.keys().filter(func(x: String): return !x.contains("*"))
@@ -1220,7 +1218,6 @@ func remAllUnitSpeedDice(unit: String):
 
 # Removes next die if unspecified
 func removeSpeedDice(die := "") -> int:
-	addLog("using " + die)
 	GameManager.recordSpeedDie()
 	if(die.is_empty()): die = getNextSpeedDie(!diceList.is_empty())
 	if(die.is_empty()): return -1 # No Dice to Remove
