@@ -1,0 +1,94 @@
+{
+    "Name": "Tension",
+    "Cost": 1,
+    "OnUse": [
+        {
+            "statusInflict": [
+                "Safeguard",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tethmott/Scavenger/Tension_Tracker",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=ffffff][lb]On Use][/color][/b] Gain 1 [b][color=ccbbaa]Safeguard[/color][/b]."
+    ],
+    "Dice": [
+        {
+            "Type": "Block",
+            "Dice": 6,
+            "Base": 2,
+            "ClashWin": [
+                {
+                    "statusInflict": [
+                        "Haste",
+                        1,
+                        "@Self"
+                    ]
+                }
+            ],
+            "ClashLose": [
+                {
+                    "statusInflict": [
+                        "Feeble",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "If this Die is not used by scene end, gain 1 [b][color=ccbbaa]Safeguard[/color][/b].",
+                "[b][color=64ff64][lb]Clash Win][/color][/b] Gain 1 [b][color=ffaa64]Haste[/color][/b].",
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] Inflict 1 [b][color=cc5050]Feeble[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashCounter",
+            "Dice": 8,
+            "Base": 0,
+            "ClashLose": [
+                {
+                    "ifelse": [
+                        {
+                            "hasStatus": [
+                                "Tethmott/Sawblade",
+                                "@Self"
+                            ]
+                        },
+                        [
+                            {
+                                "statusInflict": [
+                                    "Tethmott/SawbladeTrigger"
+                                ]
+                            },
+                            {
+                                "varCall": [
+                                    {
+                                        "getAction": [
+                                            -1,
+                                            "diceArr",
+                                            []
+                                        ]
+                                    },
+                                    "append",
+                                    "Tethmott/Scavenger/Tension_Extra/0"
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=ff6464][lb]Clash Lose][/color][/b] If this unit has [b][color=fff0ee]Sawblade[/color][/b], trigger effects of [b][color=fff0ee]Sawblade[/color][/b] and add an [b][color=6480ff]Evade Die[/color][/b] with 1d4+2 [b][color=ffffff]Power[/color][/b] to this clash."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

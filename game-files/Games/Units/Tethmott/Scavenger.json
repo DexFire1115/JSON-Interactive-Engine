@@ -2,7 +2,7 @@
     "Name": "Tethmott Scavenger",
     "Color": "#aa8050",
     "Type": "Human",
-    "Class": "Canard",
+    "Class": "Tier I",
     "Attributes": {
         "CurrentHealth": 40,
         "MaxHealth": 40,
@@ -30,10 +30,10 @@
     "Conditions": {
     },
     "Actions": [
-        "Tethmott/Scavenger/Rev_1",
-        "Tethmott/Scavenger/Light_1",
-        "Tethmott/Scavenger/Saw_1",
-        "Tethmott/Scavenger/Tension_1",
+        "Tethmott/Scavenger/Light_Swing",
+        "Tethmott/Scavenger/Rev_Up",
+        "Tethmott/Scavenger/Saw_Jab",
+        "Tethmott/Scavenger/Tension",
     ],
     "Initialize": [
         {

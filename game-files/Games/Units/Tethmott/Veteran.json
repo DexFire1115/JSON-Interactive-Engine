@@ -1,0 +1,56 @@
+{
+    "Name": "Tethmott Veteran",
+    "Color": "#aa8050",
+    "Type": "Human",
+    "Class": "Tier II",
+    "Attributes": {
+        "CurrentHealth": 60,
+        "MaxHealth": 60,
+        "CurrentStagger": 45,
+        "MaxStagger": 45,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 2,
+        "SpeedDiceSize": 6,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "SlashDamage": -2,
+        "PierceDamage": 1,
+        "BluntDamage": -1,
+        "SlashStagger": -2,
+        "PierceStagger": 0,
+        "BluntStagger": 1,
+    },
+    "Vars": {
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Tethmott/Veteran/Light_Swing_II",
+        "Tethmott/Veteran/Rev_Up_II",
+        "Tethmott/Veteran/Saw_Jab_II",
+        "Tethmott/Veteran/Tension_II",
+        "Tethmott/Veteran/Down_Cut_II",
+        "Tethmott/Veteran/Rotary_Shredder_II"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Tethmott/Veteran/Passive",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tethmott/Fuel",
+                10,
+                "@Self"
+            ]
+        }
+    ]
+}

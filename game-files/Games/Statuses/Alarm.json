@@ -1,0 +1,38 @@
+{
+    "Name": "Alarm",
+    "Color": "#32cc50",
+    "Conditions": {
+        "OnUse": [
+            {
+                "addLog": [
+                    {
+                        "concat": [
+                            {
+                                "getIDTag": [
+                                    "@Self"
+                                ]
+                            },
+                            " [b][color=32cc50]/!\\ Alarm [color=64aaff][lb]Exhaust][/color] Activation /!\\[/color][/b]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "readDieTag": [
+                    "Exhaust",
+                    "@Self"
+                ]
+            },
+            {
+                "statusInflict": [
+                    "Alarm",
+                    -1,
+                    "@Self"
+                ]
+            }
+        ],
+    },
+    "Text": [
+        "When using a skill with an [b][color=64aaff][lb]Exhaust][/color][/b] Tag, activate the [b][color=64aaff]Exhaust[/color][/b] effect, then reduce [b][color=32cc50]Alarm[/color][/b] count by 1."
+    ]
+}

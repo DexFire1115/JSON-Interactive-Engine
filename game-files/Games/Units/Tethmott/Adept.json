@@ -1,0 +1,56 @@
+{
+    "Name": "Tethmott Adept",
+    "Color": "#aa8050",
+    "Type": "Human",
+    "Class": "Tier I",
+    "Attributes": {
+        "CurrentHealth": 45,
+        "MaxHealth": 45,
+        "CurrentStagger": 30,
+        "MaxStagger": 30,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 1,
+        "SlashDamage": -2,
+        "PierceDamage": 0,
+        "BluntDamage": 1,
+        "SlashStagger": -1,
+        "PierceStagger": 0,
+        "BluntStagger": 2,
+    },
+    "Vars": {
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Tethmott/Adept/Falling_Slash",
+        "Tethmott/Adept/Rev_Up",
+        "Tethmott/Adept/Orbital_Shred",
+        "Tethmott/Adept/Savage_Cutter",
+        "Tethmott/Adept/Tenderize",
+        "Tethmott/Adept/Rotary_Offset"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Tethmott/Adept/Passive",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tethmott/Fuel",
+                20,
+                "@Self"
+            ]
+        }
+    ]
+}

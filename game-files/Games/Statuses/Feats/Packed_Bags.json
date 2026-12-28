@@ -1,0 +1,36 @@
+{
+    "Name": "Feat: Packed Bags",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Feats_Packed_Bags": [
+            {
+                
+            }
+        ],
+        "Exhaust": [
+            {
+                "ifelse": [
+                    {
+                        "getAction": [
+                            -1,
+                            "data/isExhaust",
+                            false
+                        ]
+                    },
+                    [
+                        {
+                            "dealDamage": [
+                                -10,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "Your skills with a [b][color=ffff64][lb]Limit][/color][/b] have 2 additional max uses. When you [b][color=64aaff]Exhaust[/color][/b] a limited-use skill, regain 10 [b][color=ff6464]Health[/color][/b]."
+    ]
+}

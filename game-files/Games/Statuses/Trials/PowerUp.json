@@ -1,0 +1,22 @@
+{
+    "Name": "[MT] Power Up",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Check": [
+            {
+                "changePower": [
+                    {
+                        "getStatus": [
+                            "Trials/PowerUp",
+                            0,
+                            "@Self"
+                        ]
+                    }
+                ]
+            },
+        ]
+    },
+    "Text": [
+    ]
+}

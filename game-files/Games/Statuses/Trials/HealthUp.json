@@ -1,0 +1,85 @@
+{
+    "Name": "[MT] Health Up",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Trials_HealthUp": [
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Attributes/CurrentHealth",
+                    {
+                        "floori": [
+                            {
+                                "multf": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Attributes/CurrentHealth"
+                                        ]
+                                    },
+                                    {
+                                        "addf": [
+                                            1.0,
+                                            {
+                                                "multf": [
+                                                    {
+                                                        "getStatus": [
+                                                            "Trials/HealthUp",
+                                                            0,
+                                                            "@Self"
+                                                        ]
+                                                    },
+                                                    0.25
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Attributes/MaxHealth",
+                    {
+                        "floori": [
+                            {
+                                "multf": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Attributes/MaxHealth"
+                                        ]
+                                    },
+                                    {
+                                        "addf": [
+                                            1.0,
+                                            {
+                                                "multf": [
+                                                    {
+                                                        "getStatus": [
+                                                            "Trials/HealthUp",
+                                                            0,
+                                                            "@Self"
+                                                        ]
+                                                    },
+                                                    0.25
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

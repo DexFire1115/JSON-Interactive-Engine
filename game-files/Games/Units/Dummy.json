@@ -13,7 +13,7 @@
         "LightRegen": 2,
         "SpeedDiceSize": 0,
         "SpeedDiceBase": 1,
-        "SpeedDiceAmt": 4,
+        "SpeedDiceAmt": 1,
         "SlashDamage": 0,
         "PierceDamage": 0,
         "BluntDamage": 0,
@@ -30,9 +30,6 @@
     "Conditions": {
     },
     "Actions": [
-        "Hooligan_Bash_1",
-        "Hooligan_Parry_1",
-        "Hooligan_Yikes_1",
-        "Hooligan_Knife_1"
+        "Hooligan_Yikes_1"
     ]
 }

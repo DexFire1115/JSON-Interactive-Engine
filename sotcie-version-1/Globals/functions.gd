@@ -29,10 +29,10 @@ enum {OVERRIDE = 0, CANCEL = 1, APPEND_FRONT = 2, APPEND_REAR = 3, APPEND_FOLLOW
 
 func callj(method: String, args: Array) -> Variant:
 	#print(stack, " and ", references)
-	print("  ", method, " : ", args.map(func(element): return str(element).split("\n")[0]))
+	#print("  ", method, " : ", args.map(func(element): return str(element).split("\n")[0]))
 	for i in args.size():
 		args[i] = await isNestedArg(args[i])
-	print("  ", method, " : ", args.map(func(element): return str(element).split("\n")[0]))
+	#print("  ", method, " : ", args.map(func(element): return str(element).split("\n")[0]))
 	#if(fileTree.dget("Functions", {}).keys().has(method + ".json")):
 	if(!fileTree.dget("Functions/" + method.trim_prefix("/") + ".json", {}).is_empty()):
 		return await jFunc(method, args)
@@ -117,9 +117,11 @@ func parseRef(varName: String) -> String:
 func clearScope(stackName := ""):
 	if(stackName.is_empty()): stackName = "/".join(stack)
 	if(stackName.begins_with("*")): stackName = stackName.substr(1)
-	stackName = stackName
+	if(stackName.is_empty()): return # Otherwise all entries will be voided
+	#print("DELETE STACK : ", stackName)
 	for k: String in references.keys():
 		if(k.trim_prefix("*").begins_with(stackName)):
+			#print("DELETION ", k)
 			references.erase(k)
 
 func sequence(stackName: String, calls := [], args := {}):
@@ -168,7 +170,7 @@ func ifelse(query: bool, trueCase: Array, falseCase := []):
 func switch(value: String, cases: Dictionary):
 	var retval = ""
 	var val = ""
-	var arr: Array = cases.get(value, ["break"])
+	var arr: Array = cases.get(value, cases.get("_", ["break"]))
 	for c in arr.duplicate_deep():
 		val = await isNestedArg(c)
 		if(val is String && val == "break"): break
@@ -466,23 +468,23 @@ func dealDamage(amt, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
 	if(source is String): source = [source]
-	return await dealCombinedDamage([amt, 0, source, await isDamage(amt), false], "", target)
+	return await dealCombinedDamage([int(amt), 0, source, await isDamage(amt), false], "", target)
 
 func dealStagger(amt, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
 	if(source is String): source = [source]
-	return await dealCombinedDamage([0, amt, source, false, await isDamage(amt)], "", target)
+	return await dealCombinedDamage([0, int(amt), source, false, await isDamage(amt)], "", target)
 
 func dealMixed(hdmg, sdmg, target := "", source = []) -> Array:
 	target = getSingleTarget(target)
 	if(target.is_empty()): return [-1, -1, -1, -1, ""]
 	if(source is String): source = [source]
-	return await dealCombinedDamage([hdmg, sdmg, source, 
+	return await dealCombinedDamage([int(hdmg), int(sdmg), source, 
 		await isDamage(hdmg), await isDamage(sdmg)], "", target)
 
 func isDamage(amt) -> bool:
-	return (int(amt) if (amt is int) else await getComplexData(amt)) < 0
+	return (int(amt) if (amt is int or amt is float) else await getComplexData(amt)) < 0
 
 # dmgArr [dmgVal, stgVal, type, +/-, +/-]
 func dealCombinedDamage(dmgArr: Array, caster := "", target := "") -> Array:
@@ -498,7 +500,7 @@ func dealCombinedDamage(dmgArr: Array, caster := "", target := "") -> Array:
 		if(damageTypes.has(type)): applyResistance(target, type, dmgArr)
 	if(unitList.has(caster)): await readDieTag("ConfirmDamage", caster, {"dmgArr": dmgArr})
 	await readDieTag("ValidateDamage", target, {"dmgArr": dmgArr})
-	printerr(dmgArr)
+	#printerr(dmgArr)
 	
 	var damage = await getDamage(dmgArr)
 	var stagger = await getStagger(dmgArr)
@@ -876,9 +878,9 @@ func nextTurnPrintout():
 
 
 func nextTurn(dice := "", isProactive := true) -> String:
-	#await newNextTurn(getUnitFromDice(getNextSpeedDie()))
-	#nextTurnPrintout()
-	#return ""
+	await newNextTurn(getUnitFromDice(getAnyNextSpeedDie()))
+	nextTurnPrintout()
+	return ""
 	
 	var isSavedDice := diceList.is_empty()
 	var canDeploy := !isProactive
@@ -1035,8 +1037,9 @@ func interceptCheck(unit: String, proactive: String, reactives: Array) -> Array:
 
 func newNextTurn(unit := "", targetID := "") -> Variant:
 	var isSavedDice := diceList.is_empty()
-	var die := getNextSpeedDie(!isSavedDice)
+	var die := getAnyNextSpeedDie()
 	if(unit.is_empty()): unit = getUnitFromDice(die)
+	else: die = getAnyNextUnitSpeedDie(unit)
 	if(unit.is_empty()): return "_"
 	if(!unitList.has(unit)): return "_"
 	if(await isInactive(unitList[unit].dataSet)): 
@@ -1049,7 +1052,7 @@ func newNextTurn(unit := "", targetID := "") -> Variant:
 		targetDict.set(unit, -1)
 		await runIntercepts(targetID, targetDict)
 		unit = targetDict.keys()[0]
-		die = getNextUnitSpeedDie(unit, !isSavedDice)
+		die = getAnyNextUnitSpeedDie(unit)
 		targetDict = {targetID: -1}
 	else: # Target dosn't exist, make a selection
 		if(await selectTarget(unit, targetDict, isSavedDice) == 0):
@@ -1067,8 +1070,7 @@ func newNextTurn(unit := "", targetID := "") -> Variant:
 		if(isSavedDice): removeSpeedDice(die)
 		else: saveSpeedDice(die)
 		return unit # Hold/Void Speed Die
-	addLog("wiudhwqid")
-	addLog(die)
+	#addLog("mainunit consume + " + die)
 	removeSpeedDice(die)
 	var atkWeight: int = getAction(actID, "data/AttackWeight", 1)
 	for i in range(atkWeight - 1):
@@ -1148,7 +1150,8 @@ func skillSelect(unit: String, isProactive: bool, isSavedDice := false, isPlayer
 	if(answer == 1 && altOption):
 		if(isProactive): return -1 # Defer
 		else: return await instantiateAction(unit, await savedDieQueue(unit), isProactive) # Deploy
-	if(getUnitProp(unit, "speedDie")[0] == ""): removeSpeedDice(getNextUnitSpeedDie(unit, isSavedDice))
+	#addLog("skillselect consume " + getAnyNextUnitSpeedDie(unit))
+	if(getUnitProp(unit, "speedDie")[0] == ""): removeSpeedDice(getAnyNextUnitSpeedDie(unit))
 	# TODO: Will Allow selection later
 	if(switches["skillUseDisp"]): EventBus.emit_signal("skillListDisplay", unit, actionList, answer - defaultCount)
 	return await instantiateAction(unit, actionList[answer], isProactive) # Regular
@@ -1189,10 +1192,18 @@ func getNextUnitSpeedDie(unit: String, searchActiveOrSaved := true) -> String:
 	var val = highestInDict(unitDict)
 	return(val if(val != null) else "")
 
+func getAnyNextUnitSpeedDie(unit: String) -> String:
+	var die := getNextUnitSpeedDie(unit)
+	return getNextUnitSpeedDie(unit, false) if(die.is_empty())else die
+
 func getNextSpeedDie(searchActiveOrSaved := true) -> String:
 	var dict = diceList if(searchActiveOrSaved) else saveList
 	var val = highestInDict(dict)
 	return(val if(val != null) else "")
+
+func getAnyNextSpeedDie() -> String:
+	var die := getNextSpeedDie()
+	return getNextSpeedDie(false) if(die.is_empty())else die
 
 func highestInDict(dict: Dictionary) -> Variant:
 	var highVal := 0
@@ -1214,7 +1225,6 @@ func remAllUnitSpeedDice(unit: String):
 	if(!unitList.has(unit)): return
 	for d in diceList.keys().duplicate(): if(getUnitFromDice(d) == unit): removeSpeedDice(d)
 	for d in saveList.keys().duplicate(): if(getUnitFromDice(d) == unit): removeSpeedDice(d)
-	
 
 # Removes next die if unspecified
 func removeSpeedDice(die := "") -> int:
@@ -1307,16 +1317,16 @@ func instantiateAction(unit: String, action: String, isProactive: bool) -> int:
 
 
 func executeAWSkill(u1: String, u2: Array, a1: String, a2: Array) -> void:
-	print("Execute AW Skill Call : ")
-	print(u1 , " v . ", u2)
-	print(a1 , " v . ", a2)
+	#print("Execute AW Skill Call : ")
+	#print(u1 , " v . ", u2)
+	#print(a1 , " v . ", a2)
 	if(!unitList.has(u1)): return
 	if(u2.size() != a2.size() || u2.size() == 0): return
 	for u in u2: if(!unitList.has(u)): return
 	var u1id := await instantiateAction(u1, a1, true)
 	var u2id: Array[int] = []
 	for i in u2.size(): u2id.append(await instantiateAction(u2[i], a2[i], false))
-	executeSkillsByID(u1, u2, u1id, u2id)
+	await executeSkillsByID(u1, u2, u1id, u2id)
 	
 func executeSkillsByID(u1: String, u2: Array, u1id: int, u2id: Array[int]):
 	if(!unitList.has(u1)): return
@@ -1422,12 +1432,12 @@ func executeSkillsByID(u1: String, u2: Array, u1id: int, u2id: Array[int]):
 		consoleCommand("emotionDisplay", u2[i], [clashData["u2oldEmotion"][i], u2iEmotion])
 	setUnitProp(u1, "target", "")
 	setUnitProp(u1, "action", -1)
-	clearScope(getAction(u1id, "path", ""))
+	if(u1id != -1): clearScope(getAction(u1id, "path", ""))
 	unitList[u1].speedDie = ["", false]
 	for i in u2.size():
 		setUnitProp(u2[i], "target", "")
 		setUnitProp(u2[i], "action", -1)
-		clearScope(getAction(u2id[i], "path", ""))
+		if(u2id[i] != -1): clearScope(getAction(u2id[i], "path", ""))
 		unitList[u2[i]].speedDie = ["", false]
 
 func isEmpty(arr: Array):
@@ -1655,7 +1665,7 @@ func executeClash(u1: String, u2: String, d1: DataTree, d2: DataTree) -> Array:
 
 
 func readUnitTag(tag: String, unit: String, metadata := {}, defaultSeq := [], propDown := false):
-	print("\n\nUNT TAG = ", tag, " @ ", getUnit(unit), " (", unit, ")")
+	#print("\n\nUNT TAG = ", tag, " @ ", getUnit(unit), " (", unit, ")")
 	var unitData = getUnitData(unit)
 	if(unitData == null): return
 	metadata.merge(composeConditionMetaData(getUnit(unit)))
@@ -1952,6 +1962,13 @@ func playSound(sound: String):
 	if(!GameManager.soundDict.has(sound)): return
 	EventBus.emit_signal("playSound", GameManager.soundDict[sound])
 
+func graphicsExecute(method: String, ...args: Array):
+	EventBus.callv("emit_signal", joinArr(["graphicsFunction", method], args))
+
+func delay(time: int):
+	var endTime := Time.get_ticks_msec() + time
+	while(Time.get_ticks_msec() < endTime):
+		pass
 
 
 

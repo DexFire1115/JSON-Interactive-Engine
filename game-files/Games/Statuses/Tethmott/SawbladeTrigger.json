@@ -7,7 +7,7 @@
                 "addLog": [
                     {
                         "concat": [
-                            "[b][color=fff0ee]Sawblade Trigger![/color]"
+                            "[b][color=fff0ee]Sawblade Trigger![/color][/b]"
                         ]
                     }
                 ]
@@ -38,7 +38,7 @@
                             "dealDamage": [
                                 4,
                                 "@Self",
-                                "Slash"
+                                ["Slash"]
                             ]
                         },
                         {

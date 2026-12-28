@@ -1,0 +1,302 @@
+{
+    "Name": "Global Trials",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "New_Wave": [
+            {
+                "setVar": [
+                    "choices",
+                    []
+                ]
+            },
+            {
+                "loop": [
+                    {
+                        "range": [
+                            3
+                        ]
+                    },
+                    [
+                        {
+                            "refCall": [
+                                "choices",
+                                "append",
+                                {
+                                    "randomFromArray": [
+                                        {
+                                            "varCall": [
+                                                {
+                                                    "varCall": [
+                                                        {
+                                                            "getUnitDataElem": [
+                                                                "@Self",
+                                                                "Vars/MountingTrials",
+                                                                {}
+                                                            ]
+                                                        },
+                                                        "keys"
+                                                    ]
+                                                },
+                                                "filter",
+                                                {
+                                                    "lambda": [
+                                                        "noDupes",
+                                                        [
+                                                            {
+                                                                "notBool": [
+                                                                    {
+                                                                        "refCall": [
+                                                                            "choices",
+                                                                            "has",
+                                                                            {
+                                                                                "getVar": [
+                                                                                    "x"
+                                                                                ]
+                                                                            }
+                                                                        ]
+                                                                    }
+                                                                ]
+                                                            }
+                                                        ],
+                                                        "x"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "addLog": [
+                    {
+                        "concat": [
+                            "[u][b][color=ffcc80][lb]Wave ",
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    "Vars/Wave",
+                                    0
+                                ]
+                            },
+                            "][/color] Select Wave [color=ff3232]Adversity[/color]![/b][/u]"
+                        ]
+                    }
+                ]
+            },
+            {
+                "loop": [
+                    {
+                        "range": [
+                            {
+                                "refCall": [
+                                    "choices",
+                                    "size"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "setVar": [
+                                "fileData",
+                                {
+                                    "toDataTree": [
+                                        {
+                                            "propCall": [
+                                                "fileTree",
+                                                "dget",
+                                                {
+                                                    "concat": [
+                                                        "Statuses/Trials/",
+                                                        {
+                                                            "refCall": [
+                                                                "choices",
+                                                                "get",
+                                                                {
+                                                                    "getVar": [
+                                                                        "i"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "addLog": [
+                                {
+                                    "urlStr": [
+                                        {
+                                            "concat": [
+                                                "  ",
+                                                {
+                                                    "boldStr": [
+                                                        {
+                                                            "colorStr": [
+                                                                {
+                                                                    "refCall": [
+                                                                        "fileData",
+                                                                        "dget",
+                                                                        "Name"
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "refCall": [
+                                                                        "fileData",
+                                                                        "dget",
+                                                                        "Color"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type_convert": [
+                                                {
+                                                    "getVar": [
+                                                        "i"
+                                                    ]
+                                                },
+                                                4
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "i"
+                ]
+            },
+            {
+                "setVar": [
+                    "finalChoice",
+                    {
+                        "refCall": [
+                            "choices",
+                            "get",
+                            {
+                                "queryInt": [
+                                    "",
+                                    {
+                                        "range": [
+                                            {
+                                                "refCall": [
+                                                    "choices",
+                                                    "size"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    0
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    {
+                        "concat": [
+                            "Vars/MountingTrials/",
+                            {
+                                "getVar": [
+                                    "finalChoice"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "add": [
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    {
+                                        "concat": [
+                                            "Vars/MountingTrials/",
+                                            {
+                                                "getVar": [
+                                                    "finalChoice"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    0
+                                ]
+                            },
+                            1
+                        ]
+                    }
+                ]
+            }
+        ],
+        "New_Unit": [
+            {
+                "loop": [
+                    {
+                        "varCall": [
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    "Vars/MountingTrials",
+                                    {}
+                                ]
+                            },
+                            "keys"
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                {
+                                    "concat": [
+                                        "Trials/",
+                                        {
+                                            "getVar": [
+                                                "K"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "getUnitDataElem": [
+                                        "@Self",
+                                        {
+                                            "concat": [
+                                                "Vars/MountingTrials/",
+                                                {
+                                                    "getVar": [
+                                                        "K"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        0
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "K"
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

@@ -23,6 +23,7 @@
         "BluntStagger": 1,
     },
     "Vars": {
+        "GraphicsImage": "Eldric.png"
     },
     "Statuses": {
     },

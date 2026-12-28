@@ -1,0 +1,17 @@
+{
+    "Name": "Tension Extra Die",
+    "Cost": 0,
+    "PreText": [
+    ],
+    "Dice": [
+        {
+            "Type": "Evade",
+            "Dice": 4,
+            "Base": 2,
+            "Text": [
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

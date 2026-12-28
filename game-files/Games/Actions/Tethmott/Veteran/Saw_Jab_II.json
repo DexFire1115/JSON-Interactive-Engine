@@ -1,0 +1,163 @@
+{
+    "Name": "Saw Jab",
+    "Cost": 2,
+    "Eminence": [
+        {
+            "statusInflict": [
+                "Tethmott/Scavenger/Eminence_Saw_Jab",
+                1,
+                "@Self"
+            ]
+        }
+    ],
+    "OnUse": [
+        {
+            "ifelse": [
+                {
+                    "gte": [
+                        {
+                            "getAttribute": [
+                                "@Self",
+                                "CurrentLight"
+                            ]
+                        },
+                        1
+                    ]
+                },
+                [
+                    {
+                        "selfQueryYN": [
+                            "Spend 1 [b][color=ffeecc]Light[/color][/b] to grant all dice +2 [b][color=ffffff]Power[/color][/b]?",
+                            [
+                                {
+                                    "changeLight": [
+                                        -1
+                                    ]
+                                },
+                                {
+                                    "setVar": [
+                                        "Boost",
+                                        true,
+                                        "@Action"
+                                    ]
+                                }
+                            ]
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "PreText": [
+        "[b][color=64ffaa][lb]Eminence][/color][/b] If target receives more [b][color=ff6464]Damage[/color][/b] from Pierce than Slash, convert Dice to [b][color=ff6464]Pierce Offense[/color][/b].",
+        "[b][color=ffffff][lb]On Use][/color][/b] May spend 1 [b][color=ffeecc]Light[/color][/b] to grant all dice +2 [b][color=ffffff]Power[/color][/b]."
+    ],
+    "Check": [
+        {
+            "ifelse": [
+                {
+                    "getVar": [
+                        "Boost",
+                        false,
+                        "@Action"
+                    ]
+                },
+                [
+                    {
+                        "changePower": [
+                            2
+                        ]
+                    }
+                ]
+            ]
+        }
+    ],
+    "Dice": [
+        {
+            "Type": "SlashOffense",
+            "Dice": 8,
+            "Base": 0,
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Bind",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 1 [b][color=ffaa64]Bind[/color][/b]."
+            ]
+        },
+        {
+            "Type": "SlashOffense",
+            "Dice": 4,
+            "Base": 0,
+            "BeforeDie": [
+                {
+                    "ifelse": [
+                        {
+                            "hasStatus": [
+                                "Tethmott/Sawblade",
+                                "@Self"
+                            ]
+                        },
+                        [
+                            {
+                                "ifelse": [
+                                    {
+                                        "getVar": [
+                                            "notRecycled",
+                                            true,
+                                            "@Action"
+                                        ]
+                                    },
+                                    [
+                                        {
+                                            "setVar": [
+                                                "notRecycled",
+                                                false,
+                                                "@Action"
+                                            ]
+                                        },
+                                        {
+                                            "refCall": [
+                                                "DieData",
+                                                "dset",
+                                                "Recycle",
+                                                1
+                                            ]
+                                        }
+                                    ]
+                                ]
+                            }
+                        ],
+                        [
+                            {
+                                "refCall": [
+                                    "DieData",
+                                    "erase",
+                                    ""
+                                ]
+                            }
+                        ]
+                    ]
+                }
+            ],
+            "Hit": [
+                {
+                    "statusInflict": [
+                        "Bind",
+                        1
+                    ]
+                }
+            ],
+            "Text": [
+                "[b][color=64ff64][lb]Check][/color][/b] Inflict this unit does not have [b][color=fff0ee]Sawblade[/color][/b], destroy this die. Otherwise, recycle it once.",
+                "[b][color=64ff64][lb]Hit][/color][/b] Inflict 1 [b][color=ffaa64]Bind[/color][/b]."
+            ]
+        }
+    ],
+    "PostText": [
+    ]
+}

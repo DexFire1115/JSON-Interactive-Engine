@@ -1,0 +1,38 @@
+{
+    "Name": "[Mod] Explosive Canister",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Hit": [
+            {
+                "loop": [
+                    {
+                        "range": [
+                            {
+                                "getStatus": [
+                                    "Module_Explosive_Canister",
+                                    1,
+                                    "@Self"
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Blaze"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "AfterUse": [
+            {
+                "statusClearSelf": []
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

@@ -1,0 +1,46 @@
+{
+    "Args": [
+    ],
+    "Defaults": [
+    ],
+    "Sequence": [
+        {
+            "statusInflict": [
+                "Burn",
+                4,
+                "@Self"
+            ]
+        },
+        {
+            "loop": [
+                {
+                    "getEnemiesArr": [
+
+                    ]
+                },
+                [
+                    {
+                        "statusInflict": [
+                            "Burn",
+                            4,
+                            {
+                                "getVar": [
+                                    "U",
+                                    ""
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "U"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Module_Explosive_Canister",
+                1,
+                "@Self"
+            ]
+        }
+    ]
+}
