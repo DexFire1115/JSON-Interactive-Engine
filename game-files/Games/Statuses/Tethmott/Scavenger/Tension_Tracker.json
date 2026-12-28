@@ -1,0 +1,58 @@
+{
+    "Name": "[Tracker] Tension",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "SceneEnd": [
+            {
+                "setVar": [
+                    "amt",
+                    {
+                        "varCall": [
+                            {
+                                "getUnitProp": [
+                                    "@Self",
+                                    "savedDice"
+                                ]
+                            },
+                            "count",
+                            "Tethmott/Scavenger/Tension/0"
+                        ]
+                    }
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "gte": [
+                            {
+                                "getVar": [
+                                    "amt"
+                                ]
+                            },
+                            0
+                        ]
+                    },
+                    [
+                        {
+                            "statusInflict": [
+                                "Safeguard",
+                                {
+                                    "getVar": [
+                                        "amt"
+                                    ]
+                                },
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            },            
+            {
+                "statusClearSelf": []
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

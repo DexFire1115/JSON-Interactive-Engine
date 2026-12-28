@@ -1,0 +1,47 @@
+{
+    "Name": "[MT] Damage Up",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ConfirmDamage": [
+            {
+                "setDamageModif": [
+                    "%Modif",
+                    "DamageUp",
+                    {
+                        "mult": [
+                            {
+                                "getStatus": [
+                                    "Trials/DamageUp",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            25
+                        ]
+                    }
+                ]
+            },
+            {
+                "setStaggerModif": [
+                    "%Modif",
+                    "DamageUp",
+                    {
+                        "mult": [
+                            {
+                                "getStatus": [
+                                    "Trials/DamageUp",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            25
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

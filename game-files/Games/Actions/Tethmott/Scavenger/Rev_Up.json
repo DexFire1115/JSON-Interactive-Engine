@@ -36,7 +36,7 @@
         }
     ],
     "PreText": [
-        "[b][color=ffffff][lb]On Use][/color][/b] Spend 5 [b][color=aa6450]Fuel[/color][/b] to gain 4 [b][color=fff0ee]Sawblade[/color][/b]."
+        "[b][color=ffffff][lb]On Use][/color][/b] Spend 4 [b][color=aa6450]Fuel[/color][/b] to gain 3 [b][color=fff0ee]Sawblade[/color][/b]."
     ],
     "ClashLose": [
         {
@@ -82,7 +82,7 @@
                 {
                     "orBool": [
                         {
-                            "setVar": [
+                            "getVar": [
                                 "lostClash",
                                 false,
                                 "@Action"
@@ -109,7 +109,7 @@
         },
         {
             "selfQueryYN": [
-                "Spend 1 [b][color=aa6450]Fuel[/color][/b] to gain 2 [b][color=fff0ee]Sawblade[/color][/b]?",
+                "Spend 1 [b][color=aa6450]Fuel[/color][/b] to gain 3 [b][color=fff0ee]Sawblade[/color][/b]?",
                 [
                     {
                         "statusInflict": [

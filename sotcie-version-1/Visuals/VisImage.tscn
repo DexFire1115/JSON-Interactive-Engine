@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://8n5p5ueafiw2"]
+
+[ext_resource type="Script" uid="uid://isvcn4so0wqc" path="res://Visuals/vis_image.gd" id="1_ur7gc"]
+[ext_resource type="Texture2D" uid="uid://b8ja7qhd3gjhl" path="res://Visuals/NoTex.png" id="2_ur7gc"]
+
+[node name="VisImage" type="Node2D" unique_id=1390976466]
+script = ExtResource("1_ur7gc")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1985594022]
+texture = ExtResource("2_ur7gc")

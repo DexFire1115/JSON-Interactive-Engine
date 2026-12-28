@@ -13,6 +13,7 @@ var homeDir: String = "/home/dexfire1115/Documents/SotCIE/"
 # Handling Data Management
 @export var filetree: DataTree
 @export var soundDict := {}
+@export var imageDict := {}
 @onready var loadArchive = $LoadArchive
 @export var clockData: DataTree
 
@@ -36,6 +37,8 @@ func _on_load_archive_file_selected(path: String) -> void:
 		clockData.dset("sumStats", {})
 		clockData.dset("start", Time.get_ticks_msec() / 60000.0)
 		Functions.runGameStat()
+		#print(soundDict)
+		#print(imageDict)
 
 func search(s: String) -> void:
 	addPushConsole(JSON.stringify(filetree.dget(s, ""), "    ",false))
@@ -59,11 +62,16 @@ func fileBranch(path: String) -> void:
 		if(level.ends_with(".json")):
 			tempDict.set(level, JSON.parse_string(loadfile.read_file(path).get_string_from_ascii()))
 			if(str(tempDict.get(level)) == "<null>"): printerr("Parse Failure for -> ", level)
-			#print(str(tempDict.get(level)).substr(0,100))
 			continue
 		if(level.ends_with(".wav")):
 			soundDict.set(level, AudioStreamWAV.load_from_buffer(loadfile.read_file(path)))
 			tempDict.set(level, "@ExportWAV")
+			continue
+		if(level.ends_with(".png")):
+			var img := Image.new()
+			img.load_png_from_buffer(loadfile.read_file(path))
+			imageDict.set(level, img)
+			tempDict.set(level, "@ExportPNG")
 			continue
 		if(level == "ref"):
 			tempDict.set(level, null)

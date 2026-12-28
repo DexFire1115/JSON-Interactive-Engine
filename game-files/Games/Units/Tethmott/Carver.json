@@ -1,0 +1,54 @@
+{
+    "Name": "Tethmott Carver",
+    "Color": "#aa8050",
+    "Type": "Human",
+    "Class": "Tier I",
+    "Attributes": {
+        "CurrentHealth": 50,
+        "MaxHealth": 50,
+        "CurrentStagger": 20,
+        "MaxStagger": 20,
+        "CurrentLight": 5,
+        "MaxLight": 5,
+        "LightRegen": 1,
+        "SpeedDiceSize": 8,
+        "SpeedDiceBase": 0,
+        "SpeedDiceAmt": 2,
+        "SlashDamage": -1,
+        "PierceDamage": 0,
+        "BluntDamage": 2,
+        "SlashStagger": -2,
+        "PierceStagger": 0,
+        "BluntStagger": 1,
+    },
+    "Vars": {
+        "ReserveOnDeath": true,
+        "ActionUses": {}
+    },
+    "Statuses": {
+    },
+    "Conditions": {
+    },
+    "Actions": [
+        "Tethmott/Scavenger/Rev_1",
+        "Tethmott/Scavenger/Light_1",
+        "Tethmott/Scavenger/Saw_1",
+        "Tethmott/Scavenger/Tension_1",
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Tethmott/Scavenger/Passive",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Tethmott/Fuel",
+                30,
+                "@Self"
+            ]
+        }
+    ]
+}

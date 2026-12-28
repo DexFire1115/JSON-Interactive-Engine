@@ -1,0 +1,85 @@
+{
+    "Name": "[MT] Stagger Up",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Trials_StaggerUp": [
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Attributes/CurrentStagger",
+                    {
+                        "floori": [
+                            {
+                                "multf": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Attributes/CurrentStagger"
+                                        ]
+                                    },
+                                    {
+                                        "addf": [
+                                            1.0,
+                                            {
+                                                "multf": [
+                                                    {
+                                                        "getStatus": [
+                                                            "Trials/StaggerUp",
+                                                            0,
+                                                            "@Self"
+                                                        ]
+                                                    },
+                                                    0.35
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Attributes/MaxStagger",
+                    {
+                        "floori": [
+                            {
+                                "multf": [
+                                    {
+                                        "getUnitDataElem": [
+                                            "@Self",
+                                            "Attributes/MaxStagger"
+                                        ]
+                                    },
+                                    {
+                                        "addf": [
+                                            1.0,
+                                            {
+                                                "multf": [
+                                                    {
+                                                        "getStatus": [
+                                                            "Trials/StaggerUp",
+                                                            0,
+                                                            "@Self"
+                                                        ]
+                                                    },
+                                                    0.35
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

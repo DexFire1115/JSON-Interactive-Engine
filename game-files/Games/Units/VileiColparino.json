@@ -22,14 +22,33 @@
         "PierceStagger": -1,
         "BluntStagger": -1,
     },
+    "Vars": {
+        "ActionUses": {}
+    },
     "Statuses": {
     },
     "Conditions": {
     },
     "Actions": [
-        "Vilei_Occhi_1",
-        "Vilei_Lancia_1",
-        "Vilei_Doppia_1",
-        "Vilei_Repressa_1"
+        "Vilei_Colparino/Occhi_sulle_Strade",
+        "Vilei_Colparino/Lancia_Spezzata",
+        "Vilei_Colparino/Doppia_Sezione",
+        "Vilei_Colparino/Irriverenza_Repressa"
+    ],
+    "Initialize": [
+        {
+            "statusInflict": [
+                "Battle_Abilities/Lost_and_Found",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Feats/Packed_Bags",
+                1,
+                "@Self"
+            ]
+        }
     ]
 }

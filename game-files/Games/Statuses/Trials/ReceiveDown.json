@@ -1,0 +1,55 @@
+{
+    "Name": "[MT] Receive Down",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "ValidateDamage": [
+            {
+                "setDamageModif": [
+                    "%Modif",
+                    "DamageUp",
+                    {
+                        "negate": [
+                            {
+                                "mult": [
+                                    {
+                                        "getStatus": [
+                                            "Trials/ReceiveDown",
+                                            0,
+                                            "@Self"
+                                        ]
+                                    },
+                                    10
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setStaggerModif": [
+                    "%Modif",
+                    "DamageUp",
+                    {
+                        "negate": [
+                            {
+                                "mult": [
+                                    {
+                                        "getStatus": [
+                                            "Trials/ReceiveDown",
+                                            0,
+                                            "@Self"
+                                        ]
+                                    },
+                                    10
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

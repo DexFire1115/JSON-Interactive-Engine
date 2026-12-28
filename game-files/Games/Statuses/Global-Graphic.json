@@ -1,0 +1,472 @@
+{
+    "Name": "Global Graphics",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Global-Graphic": [
+            {
+                "graphicsExecute": [
+                    "addElem",
+                    "background",
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            "Vars/SceneBackdrop",
+                            ""
+                        ]
+                    },
+                    0.5,
+                    0.5,
+                    1.0,
+                    "center",
+                    0
+                ]
+            }
+        ],
+        "SceneStart": [
+            {
+                "loop": [
+                    {
+                        "getUnitDataElem": [
+                            "@Self",
+                            "Vars/GraphicNames",
+                            []
+                        ]
+                    },
+                    [
+                        {
+                            "graphicsExecute": [
+                                "remElem",
+                                {
+                                    "getVar": [
+                                        "U"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "U"
+                ]
+            },
+            {
+                "setUnitDataElem": [
+                    "@Self",
+                    "Vars/GraphicNames",
+                    []
+                ]
+            },
+            {
+                "setVar": [
+                    "unitsArr",
+                    {
+                        "propCall": [
+                            "unitList",
+                            "keys"
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "unitSideArr",
+                    {
+                        "refCall": [
+                            "unitsArr",
+                            "map",
+                            {
+                                "lambda": [
+                                    "FindSide",
+                                    [
+                                        {
+                                            "getSide": [
+                                                {
+                                                    "getVar": [
+                                                        "x"
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "x"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "AMax",
+                    {
+                        "refCall": [
+                            "unitSideArr",
+                            "count",
+                            "A"
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "EMax",
+                    {
+                        "refCall": [
+                            "unitSideArr",
+                            "count",
+                            "E"
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "UMax",
+                    {
+                        "sub": [
+                            {
+                                "sub": [
+                                    {
+                                        "refCall": [
+                                            "unitSideArr",
+                                            "size"
+                                        ]
+                                    },
+                                    {
+                                        "getVar": [
+                                            "AMax"
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "getVar": [
+                                    "EMax"
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "setVar": [
+                    "ACount",
+                    0
+                ]
+            },
+            {
+                "setVar": [
+                    "ECount",
+                    0
+                ]
+            },
+            {
+                "setVar": [
+                    "UCount",
+                    0
+                ]
+            },
+            {
+                "loop": [
+                    {
+                        "getVar": [
+                            "unitsArr"
+                        ]
+                    },
+                    [
+                        {
+                            "ifelse": [
+                                {
+                                    "refCall": [
+                                        "U",
+                                        "contains",
+                                        "*"
+                                    ]
+                                },
+                                [
+                                    "continue"
+                                ]
+                            ]
+                        },
+                        {
+                            "varCall": [
+                                {
+                                    "getUnitDataElem": [
+                                        "@Self",
+                                        "Vars/GraphicNames"
+                                    ]
+                                },
+                                "append",
+                                {
+                                    "getVar": [
+                                        "U"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "incVar": [
+                                {
+                                    "switch": [
+                                        {
+                                            "getSide": [
+                                                {
+                                                    "getVar": [
+                                                        "U"
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "A": [
+                                                "ACount"
+                                            ],
+                                            "E": [
+                                                "ECount"
+                                            ],
+                                            "_": [
+                                                "UCount"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "setVar": [
+                                "filename",
+                                {
+                                    "getUnitDataElem": [
+                                        {
+                                            "getVar": [
+                                                "U"
+                                            ]
+                                        },
+                                        "Vars/GraphicsImage",
+                                        ""
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "switch": [
+                                {
+                                    "getSide": [
+                                        {
+                                            "getVar": [
+                                                "U"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "A": [
+                                        {
+                                            "setVar": [
+                                                "spanFrac",
+                                                {
+                                                    "divf": [
+                                                        {
+                                                            "getVar": [
+                                                                "ACount"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "add": [
+                                                                {
+                                                                    "getVar": [
+                                                                        "AMax"
+                                                                    ]
+                                                                },
+                                                                1
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "E": [
+                                        {
+                                            "setVar": [
+                                                "spanFrac",
+                                                {
+                                                    "divf": [
+                                                        {
+                                                            "getVar": [
+                                                                "ECount"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "add": [
+                                                                {
+                                                                    "getVar": [
+                                                                        "EMax"
+                                                                    ]
+                                                                },
+                                                                1
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "_": [
+                                        {
+                                            "setVar": [
+                                                "spanFrac",
+                                                {
+                                                    "divf": [
+                                                        {
+                                                            "getVar": [
+                                                                "UCount"
+                                                            ]
+                                                        },
+                                                        {
+                                                            "add": [
+                                                                {
+                                                                    "getVar": [
+                                                                        "UMax"
+                                                                    ]
+                                                                },
+                                                                1
+                                                            ]
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "switch": [
+                                {
+                                    "getSide": [
+                                        {
+                                            "getVar": [
+                                                "U"
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "A": [
+                                        {
+                                            "graphicsExecute": [
+                                                "addElem",
+                                                {
+                                                    "getVar": [
+                                                        "U"
+                                                    ]
+                                                },
+                                                {
+                                                    "getVar": [
+                                                        "filename"
+                                                    ]
+                                                },
+                                                0.25,
+                                                {
+                                                    "addf": [
+                                                        0.25,
+                                                        {
+                                                            "multf": [
+                                                                0.6,
+                                                                {
+                                                                    "getVar": [
+                                                                        "spanFrac"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                1.0,
+                                                "bot_center"
+                                            ]
+                                        }
+                                    ],
+                                    "E": [
+                                        {
+                                            "graphicsExecute": [
+                                                "addElem",
+                                                {
+                                                    "getVar": [
+                                                        "U"
+                                                    ]
+                                                },
+                                                {
+                                                    "getVar": [
+                                                        "filename"
+                                                    ]
+                                                },
+                                                0.75,
+                                                {
+                                                    "addf": [
+                                                        0.25,
+                                                        {
+                                                            "multf": [
+                                                                0.6,
+                                                                {
+                                                                    "getVar": [
+                                                                        "spanFrac"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                1.0,
+                                                "bot_center"
+                                            ]
+                                        }
+                                    ],
+                                    "_": [
+                                        {
+                                            "graphicsExecute": [
+                                                "addElem",
+                                                {
+                                                    "getVar": [
+                                                        "U"
+                                                    ]
+                                                },
+                                                {
+                                                    "getVar": [
+                                                        "filename"
+                                                    ]
+                                                },
+                                                {
+                                                    "addf": [
+                                                        0.25,
+                                                        {
+                                                            "multf": [
+                                                                0.5,
+                                                                {
+                                                                    "getVar": [
+                                                                        "spanFrac"
+                                                                    ]
+                                                                }
+                                                            ]
+                                                        }
+                                                    ]
+                                                },
+                                                0.45,
+                                                1.0,
+                                                "bot_center"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "U"
+                ]
+            }
+        ]
+    },
+    "Text": [
+        ""
+    ]
+}

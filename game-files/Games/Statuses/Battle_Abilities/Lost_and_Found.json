@@ -1,0 +1,134 @@
+{
+    "Name": "Battle Ability: Lost and Found",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "Applied-Battle_Abilities_Lost_and_Found": [
+            {
+                "readUnitTag": [
+                    "Lost_and_Found_Check",
+                    "@Self"
+                ]
+            }
+        ],
+        "DamageTaken": [
+            {
+                "readUnitTag": [
+                    "Lost_and_Found_Check",
+                    "@Self"
+                ]
+            }
+        ],
+        "Lost_and_Found_Check": [
+            {
+                "ifelse": [
+                    {
+                        "andBool": [
+                            {
+                                "lte": [
+                                    {
+                                        "divf": [
+                                            {
+                                                "getAttribute": [
+                                                    "@Self",
+                                                    "CurrentHealth"
+                                                ]
+                                            },
+                                            {
+                                                "getAttribute": [
+                                                    "@Self",
+                                                    "MaxHealth"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    0.5
+                                ]
+                            },
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    "Statuses/Battle_Abilities_Lost_and_Found/Half_State",
+                                    true
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "setUnitDataElem": [
+                                "@Self",
+                                "Statuses/Battle_Abilities_Lost_and_Found/Half_State",
+                                false
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Alarm",
+                                1,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            },
+            {
+                "ifelse": [
+                    {
+                        "andBool": [
+                            {
+                                "lte": [
+                                    {
+                                        "divf": [
+                                            {
+                                                "getAttribute": [
+                                                    "@Self",
+                                                    "CurrentHealth"
+                                                ]
+                                            },
+                                            {
+                                                "getAttribute": [
+                                                    "@Self",
+                                                    "MaxHealth"
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    0.25
+                                ]
+                            },
+                            {
+                                "getUnitDataElem": [
+                                    "@Self",
+                                    "Statuses/Battle_Abilities_Lost_and_Found/Quarter_State",
+                                    true
+                                ]
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "setUnitDataElem": [
+                                "@Self",
+                                "Statuses/Battle_Abilities_Lost_and_Found/Quarter_State",
+                                false
+                            ]
+                        },
+                        {
+                            "statusInflict": [
+                                "Alarm",
+                                1,
+                                "@Self"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ]
+    },
+    "Text": [
+        "When you use the “Recharge” rest action, you may recharge up to 2 skills instead of 1. Also, up to 2 of your Known Skills with [b][color=ffff64][lb]Limit][/color][/b] gain an extra Rank 2 Innate Module.",
+        "When you reach one-half of your max [b][color=ff6464]Health[/color][/b] for the first time during battle, gain 1 [b][color=32cc50]Alarm[/color][/b].",
+        "Repeat for one-quarter of your max [b][color=ff6464]Health[/color][/b] as well. Both may trigger during combat start.",
+    ]
+}

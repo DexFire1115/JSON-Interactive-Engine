@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bfm0q66n3te5a"]
+
+[ext_resource type="Script" uid="uid://bf1ieku765b8t" path="res://Visuals/graphics.gd" id="1_3gb3o"]
+
+[node name="Graphics" type="Node2D" unique_id=735769825]
+y_sort_enabled = true
+script = ExtResource("1_3gb3o")

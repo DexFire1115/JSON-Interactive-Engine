@@ -16,3 +16,4 @@ extends Node
 @warning_ignore("unused_signal") signal targetListDisplay
 
 @warning_ignore("unused_signal") signal playSound
+@warning_ignore("unused_signal") signal graphicsFunction

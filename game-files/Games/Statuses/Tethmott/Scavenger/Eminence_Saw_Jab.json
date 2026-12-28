@@ -1,0 +1,50 @@
+{
+    "Name": "[Eminence] Saw Jab",
+    "Color": "#cccccc",
+    "Passive": true,
+    "Conditions": {
+        "BeforeDie": [
+            {
+                "ifelse": [
+                    {
+                        "greaterThan": [
+                            {
+                                "getAttribute": [
+                                    "@Self",
+                                    "PierceDamage"
+                                ],
+                            },
+                            {
+                                "getAttribute": [
+                                    "@Self",
+                                    "SlashDamage"
+                                ],
+                            }
+                        ]
+                    },
+                    [
+                        {
+                            "varCall": [
+                                {
+                                    "getVar": [
+                                        "DieData"
+                                    ]
+                                },
+                                "dset",
+                                "Type",
+                                "PierceOffense"
+                            ]
+                        }
+                    ]
+                ]
+            }
+        ],
+        "AfterUse": [
+            {
+                "statusClearSelf": []
+            }
+        ]
+    },
+    "Text": [
+    ]
+}

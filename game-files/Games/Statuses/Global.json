@@ -10,34 +10,8 @@
                     {
                         "varCall": [
                             {
-                                "varCall": [
-                                    {
-                                        "propCall": [
-                                            "unitList",
-                                            "keys"
-                                        ]
-                                    },
-                                    "filter",
-                                    {
-                                        "lambda": [
-                                            "countEnemies",
-                                            [
-                                                {
-                                                    "varCall": [
-                                                        {
-                                                            "getVar": [
-                                                                "x",
-                                                                ""
-                                                            ]
-                                                        },
-                                                        "contains",
-                                                        "E"
-                                                    ]
-                                                }
-                                            ],
-                                            "x"
-                                        ]
-                                    }
+                                "getEnemiesArr": [
+                                    "A0"
                                 ]
                             },
                             "size"
@@ -143,7 +117,7 @@
                                                     "getUnitDataElem": [
                                                         "@Self",
                                                         "Vars/UnitsArr",
-                                                        ""
+                                                        []
                                                     ]
                                                 },
                                                 "get",
@@ -159,6 +133,12 @@
                                         "size"
                                     ]
                                 }
+                            ]
+                        },
+                        {
+                            "readUnitTag": [
+                                "New_Wave",
+                                "@Self"
                             ]
                         }
                     ]
@@ -251,7 +231,7 @@
                                                                     "getUnitDataElem": [
                                                                         "@Self",
                                                                         "Vars/UnitsArr",
-                                                                        ""
+                                                                        []
                                                                     ]
                                                                 },
                                                                 "get",
@@ -342,6 +322,14 @@
                 ]
             },
             {
+                "setVar": [
+                    "loopMetadata",
+                    {
+                        "Target": ""
+                    }
+                ]
+            },
+            {
                 "loop": [
                     {
                         "getVar": [
@@ -350,6 +338,30 @@
                         ]
                     },
                     [
+                        {
+                            "refCall": [
+                                "loopMetadata",
+                                "set",
+                                "Target",
+                                {
+                                    "getVar": [
+                                        "U"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "readUnitTag": [
+                                "New_Unit",
+                                "@Self",
+                                {
+                                    "getVar": [
+                                        "loopMetadata",
+                                        {}
+                                    ]
+                                }
+                            ]
+                        },
                         {
                             "readUnitTag": [
                                 "SceneStart",

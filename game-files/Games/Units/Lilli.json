@@ -22,6 +22,9 @@
         "PierceStagger": 0,
         "BluntStagger": 0,
     },
+    "Vars": {
+        "GraphicsImage": "Lilli.png"
+    },
     "Statuses": {
         "Controlled_Chaos": {
             "File": "Statuses/Controlled_Chaos",

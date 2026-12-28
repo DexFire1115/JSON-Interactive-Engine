@@ -22,6 +22,9 @@
         "PierceStagger": 0,
         "BluntStagger": 0,
     },
+    "Vars": {
+        "GraphicsImage": "Henry.png"
+    },
     "Statuses": {
         "Efflorescence": {
             "File": "Statuses/Efflorescence",

@@ -5,23 +5,27 @@
     "Conditions": {
         "Applied-Tethmott_P_Weakness": [
             {
-                "setAttributesGroup": [
+                "setUnitDataElem": [
                     "@Self",
-                    [
-                        "SlashDamage",
-                        "PierceDamage",
-                        "BluntDamage",
-                        "SlashStagger",
-                        "PierceStagger",
-                        "BluntStagger"
-                    ],
+                    "Statuses/Tethmott_P_Weakness/Update",
+                    {
+                        "get": [
+                            "scene"
+                        ]
+                    }
+                ]
+            }
+        ],
+        "ValidateDamage": [
+            {
+                "setDamageModif": [
                     "%Modif",
                     "Tethmott_P_Weakness",
                     {
                         "mult": [
                             {
                                 "getStatus": [
-                                    "P_Weakness",
+                                    "Tethmott/P_Weakness",
                                     0,
                                     "@Self"
                                 ]
@@ -32,12 +36,19 @@
                 ]
             },
             {
-                "setUnitDataElem": [
-                    "@Self",
-                    "Statuses/Tethmott_P_Weakness/Update",
+                "setStaggerModif": [
+                    "%Modif",
+                    "Tethmott_P_Weakness",
                     {
-                        "get": [
-                            "scene"
+                        "mult": [
+                            {
+                                "getStatus": [
+                                    "Tethmott/P_Weakness",
+                                    0,
+                                    "@Self"
+                                ]
+                            },
+                            10
                         ]
                     }
                 ]
@@ -67,23 +78,6 @@
                             "statusClearSelf": []
                         }
                     ]
-                ]
-            }
-        ],
-        "Removed-Tethmott_P_Weakness": [
-            {
-                "eraseAttributesGroup": [
-                    "@Self",
-                    [
-                        "SlashDamage",
-                        "PierceDamage",
-                        "BluntDamage",
-                        "SlashStagger",
-                        "PierceStagger",
-                        "BluntStagger"
-                    ],
-                    "%Modif",
-                    "Tethmott_P_Weakness"
                 ]
             }
         ]

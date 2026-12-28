@@ -9,24 +9,43 @@
         "Limit": 0,
         "Count": 0,
         "LimitArr": [
-            4,
-            0,
-            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
             0
         ],
         "UnitsArr": [
             [
-                "JFCC/Generics/Low_End_Workshop_Rep",
-                "JFCC/Generics/Low_End_Workshop_Fixer",
-                "JFCC/Generics/Low_End_Workshop_Fixer",
-                "JFCC/Generics/Low_End_Workshop_Fixer",
-                "JFCC/Generics/Low_End_Workshop_Fixer",
-                "JFCC/Generics/Low_End_Workshop_Fixer"
+                "Lilli",
+                "Henry"
             ],
             [
-                "WaywardBeacon"
+                "Blubbering"
+            ],
+            [
+                "Blubbering"
+            ],
+            [
+                "Blubbering"
+            ],
+            [
+                "Blubbering"
             ],
             []
+        ],
+        "MountingTrials": {
+            "PowerUp": 0,
+            "DamageUp": 0,
+            "ReceiveDown": 0,
+            "HealthUp": 0,
+            "StaggerUp": 0
+        },
+        "SceneBackdrop": "Background.png",
+        "GraphicNames": [
+            
         ]
     },
     "Statuses": {
@@ -43,5 +62,19 @@
                 "@Self"
             ]
         },
+        {
+            "statusInflict": [
+                "Global-Trials",
+                1,
+                "@Self"
+            ]
+        },
+        {
+            "statusInflict": [
+                "Global-Graphic",
+                1,
+                "@Self"
+            ]
+        }
     ]
 }
